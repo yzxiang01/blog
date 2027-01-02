@@ -1,0 +1,10 @@
+#page-header{background:linear-gradient(135deg,#312e81 0%,#6d28d9 45%,#db2777 100%)!important}
+#page-header #site-title{letter-spacing:.04em;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+#page-header #site-subtitle{opacity:.92}
+.recent-post-item,.card-widget,#post,#page,#archive,#tag,#category{border-radius:18px!important;box-shadow:0 10px 34px rgba(49,46,129,.13)!important}
+.recent-post-item{transition:transform .25s ease,box-shadow .25s ease}
+.recent-post-item:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(49,46,129,.20)!important}
+#article-container{font-size:17px;line-height:1.85}
+#article-container h2{border-bottom:3px solid #e0e7ff;padding-bottom:.35em}
+#article-container a{color:#6d28d9}
+[data-theme=dark] #article-container a{color:#c4b5fd}

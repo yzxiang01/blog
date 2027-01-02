@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1e3a"/><stop offset="1" stop-color="#0e5a6d"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<g fill="none" stroke="#4fd8e8" stroke-opacity="0.55"><circle cx="600" cy="315" r="90"/><circle cx="600" cy="315" r="170"/><circle cx="600" cy="315" r="250"/></g>
+<line x1="600" y1="315" x2="790" y2="150" stroke="#7df0c8" stroke-width="5"/>
+<g fill="#ffd166"><circle cx="700" cy="220" r="14"/><circle cx="480" cy="180" r="11"/><circle cx="760" cy="400" r="12"/><circle cx="430" cy="430" r="10"/><circle cx="620" cy="470" r="9"/></g>
+<text x="600" y="330" text-anchor="middle" font-family="sans-serif" font-size="54" font-weight="bold" fill="#ffffff">开源项目雷达</text>
+<text x="600" y="385" text-anchor="middle" font-family="sans-serif" font-size="30" fill="#bfefff">Top 5 · 2026-12-30</text>
+</svg>

@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>AI 变现情报简报 · 2026-12-30 | Simon Yang 的博客</title><meta name="author" content="Simon Yang"><meta name="copyright" content="Simon Yang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本期 20 条：真实变现 6 · 低成本复刻 3 · 海外新玩法 4 · 开源工具 4 · 爆款选题 3。评分按变现证据 35% + 可复刻性 30% + 新鲜度 20% + 爆款潜力 15%。收入数字均标注来源与可信度，截至 2026-12-30 上午核对。  1. 有真实变现证据的 AI 项目⭐9.0 CreativeClaw：一个人做 MCP 媒体连接器，30 天收 $531,603，MR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 变现情报简报 · 2026-12-30">
+<meta property="og:url" content="https://yzxiang01.github.io/blog/2026/12/30/briefing-2026-12-30/index.html">
+<meta property="og:site_name" content="Simon Yang 的博客">
+<meta property="og:description" content="本期 20 条：真实变现 6 · 低成本复刻 3 · 海外新玩法 4 · 开源工具 4 · 爆款选题 3。评分按变现证据 35% + 可复刻性 30% + 新鲜度 20% + 爆款潜力 15%。收入数字均标注来源与可信度，截至 2026-12-30 上午核对。  1. 有真实变现证据的 AI 项目⭐9.0 CreativeClaw：一个人做 MCP 媒体连接器，30 天收 $531,603，MR">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://yzxiang01.github.io/blog/img/covers/briefing-2026-12-30.svg">
+<meta property="article:published_time" content="2026-12-30T00:10:00.000Z">
+<meta property="article:modified_time" content="2026-12-30T00:12:44.776Z">
+<meta property="article:author" content="Simon Yang">
+<meta property="article:tag" content="AI变现">
+<meta property="article:tag" content="情报简报">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://yzxiang01.github.io/blog/img/covers/briefing-2026-12-30.svg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "AI 变现情报简报 · 2026-12-30",
+  "url": "https://yzxiang01.github.io/blog/2026/12/30/briefing-2026-12-30/",
+  "image": "https://yzxiang01.github.io/blog/img/covers/briefing-2026-12-30.svg",
+  "datePublished": "2026-12-30T00:10:00.000Z",
+  "dateModified": "2026-12-30T00:12:44.776Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Simon Yang",
+      "url": "https://yzxiang01.github.io/blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/blog/img/avatar.svg"><link rel="canonical" href="https://yzxiang01.github.io/blog/2026/12/30/briefing-2026-12-30/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/blog/',
+  algolia: undefined,
+  localSearch: {"path":"/blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'AI 变现情报简报 · 2026-12-30',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/blog/css/custom.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/blog/img/avatar.svg" onerror="this.onerror=null;this.src='/blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/blog/archives/"><div class="headline">文章</div><div class="length-num">30</div></a><a href="/blog/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/blog/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tools/markdown/"><i class="fa-fw fas fa-tools"></i><span> Markdown工具</span></a></div><div class="menus_item"><a class="site-page" href="/blog/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/blog/img/covers/briefing-2026-12-30.svg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/blog/"><span class="site-name">Simon Yang 的博客</span></a><a class="nav-page-title" href="/blog/"><span class="site-name">AI 变现情报简报 · 2026-12-30</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tools/markdown/"><i class="fa-fw fas fa-tools"></i><span> Markdown工具</span></a></div><div class="menus_item"><a class="site-page" href="/blog/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">AI 变现情报简报 · 2026-12-30</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-30T00:10:00.000Z" title="发表于 2026-12-30 08:10:00">2026-12-30</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-30T00:12:44.776Z" title="更新于 2026-12-30 08:12:44">2026-12-30</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/blog/categories/%E6%AF%8F%E6%97%A5%E7%AE%80%E6%8A%A5/">每日简报</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><blockquote>
+<p>本期 20 条：真实变现 6 · 低成本复刻 3 · 海外新玩法 4 · 开源工具 4 · 爆款选题 3。评分按变现证据 35% + 可复刻性 30% + 新鲜度 20% + 爆款潜力 15%。收入数字均标注来源与可信度，截至 2026-12-30 上午核对。</p>
+</blockquote>
+<h2 id="1-有真实变现证据的-AI-项目"><a href="#1-有真实变现证据的-AI-项目" class="headerlink" title="1. 有真实变现证据的 AI 项目"></a>1. 有真实变现证据的 AI 项目</h2><h3 id="⭐9-0-CreativeClaw：一个人做-MCP-媒体连接器，30-天收-531-603，MRR-却只有约-10-3K"><a href="#⭐9-0-CreativeClaw：一个人做-MCP-媒体连接器，30-天收-531-603，MRR-却只有约-10-3K" class="headerlink" title="⭐9.0 CreativeClaw：一个人做 MCP 媒体连接器，30 天收 $531,603，MRR 却只有约 $10.3K"></a>⭐9.0 CreativeClaw：一个人做 MCP 媒体连接器，30 天收 $531,603，MRR 却只有约 $10.3K</h3><p>发生了什么：CreativeClaw 把 30 多个图片&#x2F;视频&#x2F;音频模型接到 Claude、ChatGPT 等 8 个 AI 客户端，只需一个 MCP 地址，外加 16 个命名技能。The AI Receipts 汇总 TrustMRR 验证数据：截至 2026-12-29，近 30 天收入 $531,603、累计 $908,960，11 月 $172,302，12 月到 29 日约 $522,140（该站计算）；MRR 仅约 $10.3K。另一篇 12-29 的案例拆解给出截至 12-27 的口径：30 天 $500,359、MRR $10,520、187 个活跃订阅。两组数字日期不同，不矛盾。</p>
+<p>钱是怎么赚的：不靠订阅，靠积分充值。$10 买 1,000 个不过期积分，团队版 $100 给 11,000 积分加 20 席位；对话里内置查余额和充值链接两个 MCP 工具，用户在聊天中就能续费，报道称日订单约 2,400 单。获客靠模型×客户端组合页和 6 个 MCP 目录收录，9 月流量约三分之一来自 AI 助手推荐，几乎不靠社交媒体。</p>
+<p>怎么复刻：选一个模型品类（如生图、生视频、语音），聚合 5-10 个 API 做成一个 MCP 服务，积分预付费定价，先上 MCP 目录和「模型+客户端」落地页。成本主要是 API 预付和服务器，门槛在模型采购价差和稳定性；注意上游模型涨价会直接吃掉毛利。</p>
+<p>适合谁：会做后端和 API 聚合的独立开发者，这是本期最值得拆的定价样本——用量型产品别硬套订阅。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="https://theaireceipts.com/blog/">https://theaireceipts.com/blog/</a> ；<a target="_blank" rel="noopener" href="https://indiebrief.dev/news/1-founder-609-followers-500k-in-30-days-why-an-mcp-connector-beat-saas-f6ab311b">https://indiebrief.dev/news/1-founder-609-followers-500k-in-30-days-why-an-mcp-connector-beat-saas-f6ab311b</a></p>
+<h3 id="⭐8-3-AEO-Engine：GEO-服务做到-167-609-MRR（Stripe-验证）"><a href="#⭐8-3-AEO-Engine：GEO-服务做到-167-609-MRR（Stripe-验证）" class="headerlink" title="⭐8.3 AEO Engine：GEO 服务做到 $167,609 MRR（Stripe 验证）"></a>⭐8.3 AEO Engine：GEO 服务做到 $167,609 MRR（Stripe 验证）</h3><p>发生了什么：AEO Engine 是帮品牌在 AI 搜索答案里被引用的服务（GEO&#x2F;AEO 方向）。Searchable 的收入页在同行对比表中列出：AEO Engine $167,609 MRR，Stripe&#x2F;TrustMRR 验证，核查日期 2026-12-29；同表 SEObot 为 $26,063 MRR，同样验证。</p>
+<p>钱是怎么赚的：品牌为「在 ChatGPT 和 Google AI 里被提到」付月费，本质是 SEO 的 AI 版，卖的是监测+内容优化的持续服务。</p>
+<p>怎么复刻：先做监测小工具（定期向主流 AI 提问品类问题、记录谁被引用），再卖人工优化服务包。成本低，门槛在客户获取和效果证明。</p>
+<p>适合谁：做过 SEO、内容或增长的人，可先用免费监测报告敲门。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="https://theaireceipts.com/blog/how-much-does-searchable-make/">https://theaireceipts.com/blog/how-much-does-searchable-make/</a></p>
+<h3 id="⭐8-2-The-Anti-Job-Board：自动求职工具-24-661-MRR、740-个订阅"><a href="#⭐8-2-The-Anti-Job-Board：自动求职工具-24-661-MRR、740-个订阅" class="headerlink" title="⭐8.2 The Anti Job Board：自动求职工具 $24,661 MRR、740 个订阅"></a>⭐8.2 The Anti Job Board：自动求职工具 $24,661 MRR、740 个订阅</h3><p>发生了什么：一个自动化的创业公司求职与外联工具。The AI Receipts 引 TrustMRR 的 Stripe 数据：截至 2026-12-29，MRR $24,661，近 30 天收入 $19,753，活跃订阅 740 个（支付验证）。</p>
+<p>钱是怎么赚的：求职者为自动匹配岗位、生成外联付订阅费，客单价约 $33&#x2F;月（MRR÷订阅数，本站计算）。</p>
+<p>怎么复刻：抓公开岗位源做结构化匹配，AI 生成定制申请材料和跟进邮件。成本低，难点是岗位数据质量和避免垃圾外联被封。</p>
+<p>适合谁：能做爬虫+邮件系统的开发者；垂直人群（如远程岗、AI 岗）比泛求职更易冷启动。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="https://theaireceipts.com/blog/">https://theaireceipts.com/blog/</a></p>
+<h3 id="⭐8-0-Respira-for-WordPress：一人把-AI-助手接进-WordPress，-8-276-MRR"><a href="#⭐8-0-Respira-for-WordPress：一人把-AI-助手接进-WordPress，-8-276-MRR" class="headerlink" title="⭐8.0 Respira for WordPress：一人把 AI 助手接进 WordPress，$8,276 MRR"></a>⭐8.0 Respira for WordPress：一人把 AI 助手接进 WordPress，$8,276 MRR</h3><p>发生了什么：Respira 让 AI 助手直接操作 WordPress 站点。截至 2026-12-29，MRR $8,276，近 30 天 $7,978，累计 $77,870（Polar 经 TrustMRR 验证），一人运营。</p>
+<p>钱是怎么赚的：站长为「用对话改站、发文、管内容」付订阅。WordPress 存量站点巨大，插件形态分发成本低。</p>
+<p>怎么复刻：给存量平台（WordPress、Shopify、Notion 等）做 AI 连接层，插件市场+目录收录获客。先做一个高频动作，如批量改标题、生成产品描述。</p>
+<p>适合谁：熟悉某个平台生态的开发者，寄生分发比自建流量便宜得多。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="https://theaireceipts.com/blog/">https://theaireceipts.com/blog/</a></p>
+<h3 id="⭐7-6-Aeva-AI：诊所-AI-电话前台-2-4M-ARR，700-多家诊所"><a href="#⭐7-6-Aeva-AI：诊所-AI-电话前台-2-4M-ARR，700-多家诊所" class="headerlink" title="⭐7.6 Aeva AI：诊所 AI 电话前台 $2.4M ARR，700 多家诊所"></a>⭐7.6 Aeva AI：诊所 AI 电话前台 $2.4M ARR，700 多家诊所</h3><p>发生了什么：Aeva AI 给专职医疗诊所做 AI 电话接待。创始人年末复盘称 2026 年 12 月 ARR 达 $2.4M，一年前 $730K，700 多家诊所，团队 10 人，自筹资金（创始人自报，经 ARR Club 2026-12-28 转述，未经支付验证）。</p>
+<p>钱是怎么赚的：诊所漏接电话等于漏掉预约，AI 前台按月收费，价值可量化。</p>
+<p>怎么复刻：选漏接代价高的本地服务业（牙科、维修、律所），先做转接+预约+短信确认的最小闭环，上门或电话销售。门槛在语音质量和行业合规。</p>
+<p>适合谁：能跑线下销售或有行业资源的人；纯线上冷启动较难。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="https://theaireceipts.com/blog/">https://theaireceipts.com/blog/</a></p>
+<h3 id="⭐7-4-Searchable：GEO-平台第一年-7-5M-ARR"><a href="#⭐7-4-Searchable：GEO-平台第一年-7-5M-ARR" class="headerlink" title="⭐7.4 Searchable：GEO 平台第一年 $7.5M ARR"></a>⭐7.4 Searchable：GEO 平台第一年 $7.5M ARR</h3><p>发生了什么：Searchable 帮品牌监测和改善在 AI 搜索中的出现率。公司口径：2026 年 12 月 ARR $7.5M，11 月为 $6M，目标 2027 年 1 月 $10M（目标非结果）；客户称 1,000 多个品牌和 500 家代理商（公司自报，ARR Club 2026-12-27，未经支付验证）。</p>
+<p>钱是怎么赚的：品牌和代理商为 AI 可见度监测与优化付订阅，代理商渠道放大客单。</p>
+<p>怎么复刻：同 AEO Engine 一条的路径，但注意头部已在跑，差异化要落在细分行业或中文市场。</p>
+<p>适合谁：有品牌&#x2F;代理商客户资源的人。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="https://theaireceipts.com/blog/how-much-does-searchable-make/">https://theaireceipts.com/blog/how-much-does-searchable-make/</a></p>
+<h2 id="2-普通人低成本可复刻的生意"><a href="#2-普通人低成本可复刻的生意" class="headerlink" title="2. 普通人低成本可复刻的生意"></a>2. 普通人低成本可复刻的生意</h2><h3 id="⭐8-1-kdpbook-io：一人-AI-出书工作室，-17-285-MRR、月增-209"><a href="#⭐8-1-kdpbook-io：一人-AI-出书工作室，-17-285-MRR、月增-209" class="headerlink" title="⭐8.1 kdpbook.io：一人 AI 出书工作室，$17,285 MRR、月增 209%"></a>⭐8.1 kdpbook.io：一人 AI 出书工作室，$17,285 MRR、月增 209%</h3><p>发生了什么：2026-09-26 上线的 solo 产品，帮作者做 Amazon KDP 电子书。截至 2026-12-25，MRR $17,285（30 天 +209.4%），活跃订阅 596 个，近 30 天 $24,601，累计 $35,321（Stripe 经 TrustMRR 验证）；定价 $25-$99。</p>
+<p>钱是怎么赚的：出书者为选题、写作、排版、封面的一站式工具付订阅，KDP 作者群体本身就在为工具付费。</p>
+<p>怎么复刻：锁定一个自出版细分（如儿童绘本、低内容笔记本、语言学习书），把流程做成模板+AI 生成+合规导出。成本低，门槛是平台规则和内容质量，劣质批量书会被 Amazon 处罚。</p>
+<p>适合谁：懂内容生产流程、能做工具的独立开发者。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="https://theaireceipts.com/blog/">https://theaireceipts.com/blog/</a></p>
+<h3 id="⭐7-9-Orion-Edits：Claude-MCP-自动剪短视频，30-天-47-163，MRR-只有-551"><a href="#⭐7-9-Orion-Edits：Claude-MCP-自动剪短视频，30-天-47-163，MRR-只有-551" class="headerlink" title="⭐7.9 Orion Edits：Claude MCP 自动剪短视频，30 天 $47,163，MRR 只有 $551"></a>⭐7.9 Orion Edits：Claude MCP 自动剪短视频，30 天 $47,163，MRR 只有 $551</h3><p>发生了什么：一人做的 Claude MCP 工具，把原始素材剪成成品短视频。截至 2026-12-23，近 30 天验证收入 $47,163，2026-11-19 上线以来累计 $50,615，但 MRR 仅 $551、19 个订阅（Dodo Payments + Razorpay 经 TrustMRR 验证），因为主卖一次性终身授权。</p>
+<p>钱是怎么赚的：创作者不爱为剪辑工具月付，终身价一次收割，和 CreativeClaw 的积分制同理——定价形态匹配使用习惯。</p>
+<p>怎么复刻：把一个高频剪辑动作（去气口、加字幕、切高光）做成 MCP&#x2F;插件，终身授权+后续模型额度收费。成本在转写和渲染算力。</p>
+<p>适合谁：会做视频处理管线的开发者，短视频创作者是现成付费人群。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="https://theaireceipts.com/blog/">https://theaireceipts.com/blog/</a></p>
+<h3 id="⭐6-5-RemodelTotals：按邮编的装修造价计算器，免费工具吃搜索流量"><a href="#⭐6-5-RemodelTotals：按邮编的装修造价计算器，免费工具吃搜索流量" class="headerlink" title="⭐6.5 RemodelTotals：按邮编的装修造价计算器，免费工具吃搜索流量"></a>⭐6.5 RemodelTotals：按邮编的装修造价计算器，免费工具吃搜索流量</h3><p>发生了什么：12-29 登上 Show HN 的免费站，提供按美国邮编查询的房屋装修成本计算器。</p>
+<p>钱是怎么赚的：这类计算器站通常靠广告和装修线索（leads）变现，页面本身是 SEO 落地页矩阵；本站未披露收入，以上为该品类的常见模式，不是该站数据。</p>
+<p>怎么复刻：选一个「价格因地而异」的服务（装修、搬家、婚礼、宠物寄养），做计算器+城市页矩阵，流量起来后卖线索。成本极低，周期在 SEO 起量。</p>
+<p>适合谁：能批量生成页面、耐得住几个月冷启动的人。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="https://remodeltotals.com/">https://remodeltotals.com/</a></p>
+<h2 id="3-海外刚刚出现的新玩法"><a href="#3-海外刚刚出现的新玩法" class="headerlink" title="3. 海外刚刚出现的新玩法"></a>3. 海外刚刚出现的新玩法</h2><h3 id="⭐7-8-Claude-Saved-Logins：让-AI-复用网站登录态，Product-Hunt-当日第一"><a href="#⭐7-8-Claude-Saved-Logins：让-AI-复用网站登录态，Product-Hunt-当日第一" class="headerlink" title="⭐7.8 Claude Saved Logins：让 AI 复用网站登录态，Product Hunt 当日第一"></a>⭐7.8 Claude Saved Logins：让 AI 复用网站登录态，Product Hunt 当日第一</h3><p>发生了什么：12-29 Product Hunt 榜单第一（178 票，hunted.space 记录），功能是让 Claude 在浏览器任务中复用已保存的网站登录，持续替用户干活。</p>
+<p>新在哪：Agent 从「每次重新登录」进化到「持有长期登录态」，能做的任务从查询变成运营。随之而来的账号安全、权限回收会成为新品类。</p>
+<p>怎么借鉴：做 Agent 产品时把登录态托管、操作审计、一键吊销做成卖点；或反过来做企业版的 Agent 权限管理。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="https://hunted.space/product-hunt-launch-history/2026/December">https://hunted.space/product-hunt-launch-history/2026/December</a></p>
+<h3 id="⭐7-2-Conjuro：按项目收费而非按席位，-8-活跃项目"><a href="#⭐7-2-Conjuro：按项目收费而非按席位，-8-活跃项目" class="headerlink" title="⭐7.2 Conjuro：按项目收费而非按席位，$8&#x2F;活跃项目"></a>⭐7.2 Conjuro：按项目收费而非按席位，$8&#x2F;活跃项目</h3><p>发生了什么：12-29 Product Hunt 热门产品，把客户通话自动转成任务、工时和 Stripe 发票，连接 Claude&#x2F;Codex 的 MCP。定价 $8&#x2F;活跃项目（Prizm School 12-29 汇总），刻意不用 per-seat。</p>
+<p>新在哪：AI 工具的计价单位从人头变成工作量，和积分制、终身制一起，是这波独立产品共同的定价实验。</p>
+<p>怎么借鉴：自己的工具若用户是小团队，试试按项目&#x2F;按单&#x2F;按额度报价，转化率可能明显不同。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="http://school.prizmai.app/articles/90dbce6d">http://school.prizmai.app/articles/90dbce6d</a></p>
+<h3 id="⭐7-0-Gordon-World-Model：给电商结账做-AI-购物者压力测试"><a href="#⭐7-0-Gordon-World-Model：给电商结账做-AI-购物者压力测试" class="headerlink" title="⭐7.0 Gordon World Model：给电商结账做 AI 购物者压力测试"></a>⭐7.0 Gordon World Model：给电商结账做 AI 购物者压力测试</h3><p>发生了什么：12-29 Product Hunt 热门，给商家提供模拟器：让 AI 购物 Agent 先在沙盒里跑结账流程，评分风险，再放真实流量。</p>
+<p>新在哪：Agent 购物还没普及，「防 Agent 出错」的基础设施先卖起来了，类似当年移动支付前的风控层。</p>
+<p>怎么借鉴：新平台红利期，卖铲子的位置（测试、监测、合规）往往比下场竞争更稳。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="http://school.prizmai.app/articles/90dbce6d">http://school.prizmai.app/articles/90dbce6d</a></p>
+<h3 id="⭐6-8-TinyASR-by-Telegram：35MB-离线语音转文字，75-种语言"><a href="#⭐6-8-TinyASR-by-Telegram：35MB-离线语音转文字，75-种语言" class="headerlink" title="⭐6.8 TinyASR by Telegram：35MB 离线语音转文字，75 种语言"></a>⭐6.8 TinyASR by Telegram：35MB 离线语音转文字，75 种语言</h3><p>发生了什么：12-29 Product Hunt 上榜，Telegram 出品的离线语音识别，每模型约 35MB，支持 75 种语言（OrangeBot 12-29 榜单摘要）。</p>
+<p>新在哪：大厂把端侧小模型做成免费基础设施，语音输入的成本趋近于零，应用层可以放心把语音当默认输入。</p>
+<p>怎么借鉴：给现有工具加离线语音入口，或做会议&#x2F;播客转写类产品时用它压成本，先核对许可证再商用。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="https://orangebot.ai/product-hunt-today">https://orangebot.ai/product-hunt-today</a></p>
+<h2 id="4-能够直接拿来使用的开源工具"><a href="#4-能够直接拿来使用的开源工具" class="headerlink" title="4. 能够直接拿来使用的开源工具"></a>4. 能够直接拿来使用的开源工具</h2><h3 id="⭐7-7-Marlin-4B：2-6GB-本地模型，宣称打赢-24B-级对手"><a href="#⭐7-7-Marlin-4B：2-6GB-本地模型，宣称打赢-24B-级对手" class="headerlink" title="⭐7.7 Marlin-4B：2.6GB 本地模型，宣称打赢 24B 级对手"></a>⭐7.7 Marlin-4B：2.6GB 本地模型，宣称打赢 24B 级对手</h3><p>发生了什么：12-29 Hacker News 热门。Marlin-4B 基于 Qwen3.5-4B，4-bit 仅 2.6GB，作者自测 6 项考试平均 66.0%，在 Apple M4 Max 上 114.9 tok&#x2F;s，称领先所有 4GB 以下模型并超过 Devstral Small 2 24B 等（作者自报基准，原始 JSON 在仓库 eval_results&#x2F;，未经第三方复现）。Apache-2.0，Ollama 一行可跑：ollama run hf.co&#x2F;SimeronAI&#x2F;Marlin-4B。</p>
+<p>怎么用：本地助手、离线客服、批量打标等场景先拿它和现有小模型同题对比，验证后再上生产。商用前看清基座模型条款。</p>
+<p>适合谁：想把推理成本压到本地的开发者。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="https://github.com/simeronAI/marlin">https://github.com/simeronAI/marlin</a></p>
+<h3 id="⭐7-5-NVIDIA-NOCA：英伟达开源电脑操作-Agent"><a href="#⭐7-5-NVIDIA-NOCA：英伟达开源电脑操作-Agent" class="headerlink" title="⭐7.5 NVIDIA NOCA：英伟达开源电脑操作 Agent"></a>⭐7.5 NVIDIA NOCA：英伟达开源电脑操作 Agent</h3><p>发生了什么：NVIDIA Open Computer Agent（NOCA）12-29 登上 Product Hunt，开源的电脑自动化 Agent，可在隔离桌面上运行并检查浏览器、终端工作流。</p>
+<p>怎么用：拿来做网页操作自动化、回归测试、数据录入的底座，隔离环境设计可直接借鉴到自己的 Agent 产品。</p>
+<p>适合谁：做自动化和 Agent 工具的开发者。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="https://www.producthunt.com/products/nvidia">https://www.producthunt.com/products/nvidia</a></p>
+<h3 id="⭐7-3-nobody：3-3MB-纯代码-WebGPU-数字人，MIT-开源"><a href="#⭐7-3-nobody：3-3MB-纯代码-WebGPU-数字人，MIT-开源" class="headerlink" title="⭐7.3 nobody：3.3MB 纯代码 WebGPU 数字人，MIT 开源"></a>⭐7.3 nobody：3.3MB 纯代码 WebGPU 数字人，MIT 开源</h3><p>发生了什么：12-27 以 MIT 开源，单个 3.3MB HTML 文件（gzip 2.5MB），纯 TypeScript+WebGPU+Web Audio 渲染可交互数字人脸，零图片、零 3D 扫描（Prizm School 12-29 汇总）。</p>
+<p>怎么用：给语音助手、直播、课程产品加一个低成本虚拟形象，或拆它的渲染管线做自己的角色。先确认仓库许可证与商用条款。</p>
+<p>适合谁：做前端和 AI 陪伴&#x2F;教育产品的人。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="http://school.prizmai.app/articles/90dbce6d">http://school.prizmai.app/articles/90dbce6d</a></p>
+<h3 id="⭐6-6-vLLM-Omni-Cloud-TPU-后端：图像视频生成也能跑-TPU"><a href="#⭐6-6-vLLM-Omni-Cloud-TPU-后端：图像视频生成也能跑-TPU" class="headerlink" title="⭐6.6 vLLM-Omni Cloud TPU 后端：图像视频生成也能跑 TPU"></a>⭐6.6 vLLM-Omni Cloud TPU 后端：图像视频生成也能跑 TPU</h3><p>发生了什么：vLLM 官方博客 12-30 发布 vLLM-Omni 的 Cloud TPU 后端，面向图像与视频生成推理。</p>
+<p>怎么用：手里有 TPU 额度或在比价推理成本时，把生成类负载迁过去测吞吐；没有 TPU 的人先收藏，等生态成熟。</p>
+<p>适合谁：做生成类 API、被 GPU 成本卡住的团队。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu">https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu</a></p>
+<h2 id="5-有潜力做成爆款内容的选题"><a href="#5-有潜力做成爆款内容的选题" class="headerlink" title="5. 有潜力做成爆款内容的选题"></a>5. 有潜力做成爆款内容的选题</h2><h3 id="⭐7-1-26-年前的-glibc-漏洞：无密码拿-root"><a href="#⭐7-1-26-年前的-glibc-漏洞：无密码拿-root" class="headerlink" title="⭐7.1 26 年前的 glibc 漏洞：无密码拿 root"></a>⭐7.1 26 年前的 glibc 漏洞：无密码拿 root</h3><p>发生了什么：12-29 Hacker News 热门研究，称一个存在 26 年的 glibc 问题可本地提权到 root、无需密码。</p>
+<p>爆点：数字反差强（26 年 vs 一条命令），适合做「你每天用的系统藏了什么」系列，讲清影响范围和修复状态再发，避免渲染恐慌。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="https://wakefield.co/research/glibc-local-privilege-escalation">https://wakefield.co/research/glibc-local-privilege-escalation</a></p>
+<h3 id="⭐7-0-FBI-调查-Google-最强-AI-模型代码被盗"><a href="#⭐7-0-FBI-调查-Google-最强-AI-模型代码被盗" class="headerlink" title="⭐7.0 FBI 调查 Google 最强 AI 模型代码被盗"></a>⭐7.0 FBI 调查 Google 最强 AI 模型代码被盗</h3><p>发生了什么：Decrypt 12-29 报道，FBI 正在调查一起窃取 Google 最强 AI 模型代码的事件；Google 官方博客同日发文谈测试环境未授权数据外泄。</p>
+<p>爆点：「AI 模型本身成为被盗资产」是新叙事，适合做模型权重&#x2F;代码安保的盘点向内容，注意区分官方确认与媒体推测。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model">https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model</a></p>
+<h3 id="⭐6-5-1-700-盘-rave-磁带上传-Internet-Archive"><a href="#⭐6-5-1-700-盘-rave-磁带上传-Internet-Archive" class="headerlink" title="⭐6.5 1,700 盘 rave 磁带上传 Internet Archive"></a>⭐6.5 1,700 盘 rave 磁带上传 Internet Archive</h3><p>发生了什么：1,700 盘 rave 现场磁带被数字化上传到 Internet Archive（Boing Boing 12-27 报道，12-29 上 Hacker News）。</p>
+<p>爆点：怀旧+免费素材库双钩子，可做「免费挖宝」向内容：老现场、采样素材、年代审美，版权状态需逐项核对再商用。</p>
+<p>原始链接：<a target="_blank" rel="noopener" href="https://boingboing.net/2026/12/27/1700-rave-tapes-uploaded-to-the-internet-archive.html">https://boingboing.net/2026/12/27/1700-rave-tapes-uploaded-to-the-internet-archive.html</a></p>
+<h2 id="今天最值得动手的一件"><a href="#今天最值得动手的一件" class="headerlink" title="今天最值得动手的一件"></a>今天最值得动手的一件</h2><p>拆 CreativeClaw 的定价并做一个最小 MCP 连接器：它证明用量型 AI 产品用积分预付费能跑出订阅 47 倍的现金流（案例标题口径），且获客靠目录和 AI 助手推荐，不靠粉丝。</p>
+<ol>
+<li>选一个模型品类（生图&#x2F;语音&#x2F;视频任一），聚合 3-5 个上游 API，做成一个 MCP 地址，先只做调用+查余额+充值链接三个工具。</li>
+<li>定价用不过期积分包（如 $10 起），落地页按「模型×客户端」组合各做一页，提交到 MCP 目录。</li>
+<li>用一周时间看真实充值单：有单再扩模型数，没单先换品类，不要先做完整 SaaS。</li>
+</ol>
+<hr>
+<p><em>Simon Yang</em></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://yzxiang01.github.io/blog">Simon Yang</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://yzxiang01.github.io/blog/2026/12/30/briefing-2026-12-30/">https://yzxiang01.github.io/blog/2026/12/30/briefing-2026-12-30/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://yzxiang01.github.io/blog" target="_blank">Simon Yang 的博客</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/blog/tags/%E6%83%85%E6%8A%A5%E7%AE%80%E6%8A%A5/">情报简报</a><a class="post-meta__tags" href="/blog/tags/AI%E5%8F%98%E7%8E%B0/">AI变现</a></div><div class="post-share"><div class="social-share" data-image="/blog/img/covers/briefing-2026-12-30.svg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/blog/2026/12/30/freebies-2026-12-30/" title="每日免费福利 Top 10 · 2026-12-30"><img class="cover" src="/blog/img/covers/freebies-2026-12-30.svg" onerror="onerror=null;src='/blog/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">每日免费福利 Top 10 · 2026-12-30</div></div><div class="info-2"><div class="info-item-1">本期概览：共 10 条；最紧急一条是 Epic《The Survivalists》，2026-12-31 00:00（北京时间）截止；核实来源：官方页实测 9 条、聚合站线索待核实 1 条。所有时间均为北京时间，活动以官方页面当日显示为准。 【1】🔥 Epic《The Survivalists》今晚 24:00 截止：原价 $24.99，领了永久入库 ⚠️ 聚合站线索待核实 · 核实于 2026-12-30（多家游戏站引用 Epic 商店数据：免费窗口至 2026-12-30 16:00 UTC；领取前请在 Epic 免费游戏页确认价格显示为免费）   条件标签：免绑卡 · 需 Epic 账号 · 仅本体（DLC 另售） 额度&#x2F;有效期类型：限时免费入库，截止 2026-12-31 00:00；入库后终身保留 福利内容：Team17 海岛生存沙盒，支持最多 4 人联机，可驯猴子帮忙砍树、建造、战斗。原价 $24.99。下一款神秘游戏 2026-12-31 00:00 接棒，同样只有 24 小时。  领取流程  打开 Epic Games Store 官网或启动器，进入「...</div></div></div></a><a class="pagination-related" href="/blog/2026/12/29/freebies-2026-12-29-evening/" title="每日免费福利 Top 10 · 2026-12-29 晚间版"><img class="cover" src="/blog/img/covers/freebies-2026-12-29-evening.jpg" onerror="onerror=null;src='/blog/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">每日免费福利 Top 10 · 2026-12-29 晚间版</div></div><div class="info-2"><div class="info-item-1">本期概览：共 9 条（只收今天下午版之后新核实到的，不重复白天两版）；最紧急一条是 Vercel AI Gateway 的 Fish Audio 语音模型免费，12 月 31 日截止；核实来源：官方页实测 6 条、聚合站线索待核实 3 条。所有时间均为北京时间，活动以官方页面当日显示为准。 今晚先提醒两条白天已发的：Epic《Alien: Isolation》今晚 24:00 截止入库；同店《The Seven Enchantments》（原价 $9.99）明早 04:02 截止。还没领的先去 Epic 免费游戏页领这两款，再看下面新条目。Epic Fab 三款 UE 资产今晚 22:59 已截止，本期不收。 【1】🔥 Vercel AI Gateway：Fish Audio 语音合成+转写模型免费至 12 月 31 日 ✅ 官方页实测 · 核实于 2026-12-29（Vercel 官方 changelog 原文：Both models are free through December 31, 2026）   条件标签：需 Vercel 账号 · 一个 AI Gateway...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/blog/2027/01/02/briefing-2027-01-02/" title="AI 变现情报简报 · 2027-01-02"><img class="cover" src="/blog/img/covers/briefing-2027-01-02.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-02</div><div class="info-item-2">AI 变现情报简报 · 2027-01-02</div></div><div class="info-2"><div class="info-item-1"> 本期 20 条：有真实变现证据的 AI 项目 5 条、普通人低成本可复刻的生意 4 条、海外新玩法 4 条、可直接使用的开源工具 4 条、爆款内容选题 3 条。评分权重：变现证据强度 35% + 可复刻性&#x2F;低成本 30% + 新鲜度 20% + 内容爆款潜力 15%。收入数字均标注来源、截至时间与可信度；收入不等于利润，模型调用、广告、平台抽成与税费未扣除的会特别说明。本期一条主线很清楚：免费小工具先建立信任，付费卖的是「做完的交付物」，不是工具本身。  1. 有真实变现证据的 AI 项目⭐9.2 The Anti Job Board：不填申请表，直接给招聘负责人发邮件，两个月 $34,069 MRR 发生了什么：英国独立开发者 Aditya Bansal 2026 年 11 月上线 The Anti Job Board。它不帮求职者把申请表填得更快，而是跳过表格：贴上 LinkedIn、写清岗位&#x2F;地点&#x2F;薪资底线&#x2F;语气，每天早上从创业公司自己的 Greenhouse、Ashby、Lever、Workable、Recruitee 页面和 Y...</div></div></div></a><a class="pagination-related" href="/blog/2027/01/01/briefing-2027-01-01/" title="AI 变现情报简报 · 2027-01-01"><img class="cover" src="/blog/img/covers/briefing-2027-01-01.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-01</div><div class="info-item-2">AI 变现情报简报 · 2027-01-01</div></div><div class="info-2"><div class="info-item-1"> 本期 20 条：有真实变现证据的 AI 项目 5 条、普通人低成本可复刻的生意 4 条、海外新玩法 4 条、可直接使用的开源工具 4 条、爆款内容选题 3 条。评分权重：变现证据强度 35% + 可复刻性&#x2F;低成本 30% + 新鲜度 20% + 内容爆款潜力 15%。收入数字均标注来源、截至时间与可信度；收入不等于利润，模型调用、广告、税费等成本未扣除的会特别说明。  1. 有真实变现证据的 AI 项目⭐9.4 CreativeClaw：住在 Claude&#x2F;ChatGPT 里的创作工作室，近 30 天收 $568,649 发生了什么：CreativeClaw 不做独立 App，而是把图片、视频、音频生成塞进 Claude、ChatGPT 等 AI 助手对话里，用户在聊天窗口里直接出图出片。2026 年 4 月首笔收入只有 $30，12 月单月爆发。 钱是怎么赚的：主要卖预付积分，$10 买 1,000 积分，订阅只是小头。TrustMRR 于 2026-12-31 显示近 30 天收入 $568,649、累计 $956,422，而 MRR 仅 $10,080...</div></div></div></a><a class="pagination-related" href="/blog/2026/12/31/briefing-2026-12-31/" title="AI 变现情报简报 · 2026-12-31"><img class="cover" src="/blog/img/covers/briefing-2026-12-31.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-31</div><div class="info-item-2">AI 变现情报简报 · 2026-12-31</div></div><div class="info-2"><div class="info-item-1"> 本期 20 条：真实变现 6 · 低成本复刻 3 · 海外新玩法 4 · 开源工具 4 · 爆款选题 3。评分按变现证据 35% + 可复刻性 30% + 新鲜度 20% + 爆款潜力 15%。收入数字均标注来源与可信度，截至 2026-12-31 上午核对；收入不等于利润。  1. 有真实变现证据的 AI 项目⭐9.2 Postiz：开源社交排程做到 $586,222 MRR、17,076 个订阅发生了什么：Postiz 是 AI 社交媒体排程工具，2024 年 7 月以 AGPL-3.0 开源上线。截至 2026-12-30 的 TrustMRR 同步数据：MRR $586,222（30 天 +19.0%），活跃订阅 17,076 个，近 30 天收入 $628,839，累计 $2,820,131（Stripe 验证，经 ToolBistro 2026-12-30 转述）。 钱是怎么赚的：开源自托管免费引流，云版订阅收费。用户为多平台排程、AI 生成内容付月费，GitHub 影响力转化为云版客户。 怎么复刻：选一个高频运营动作做开源版获客、云版收费，如多平台发布、评论聚合、...</div></div></div></a><a class="pagination-related" href="/blog/2026/12/29/briefing-2026-12-29/" title="AI 变现情报简报 · 2026-12-29：开源社媒排期与 API 包装的真实盈利案例"><img class="cover" src="/blog/img/covers/briefing-2026-12-29.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-29</div><div class="info-item-2">AI 变现情报简报 · 2026-12-29：开源社媒排期与 API 包装的真实盈利案例</div></div><div class="info-2"><div class="info-item-1">本期从公开来源（Hacker News、RSS、Google News 等）中剔除币圈行情、监管与交易所动态后，再补充检索近 24–48 小时的收入案例、Product Hunt 与 GitHub 趋势，按「变现证据强度 35% + 可复刻性&#x2F;低成本 30% + 新鲜度 20% + 内容爆款潜力 15%」打分，保留 15 条。收入数字均标注来源与可信度，截至 2026-12-29 上午核对。 1. AI 变现项目案例：真实收入数据与商业模式拆解⭐8.8 Postiz：开源社媒排期，一年从约 $14K 涨到 $537,081 MRR 发生了什么：开源 AI 社媒排期工具 Postiz 在 TrustMRR 显示 2026 年 12 月 MRR 为 $537,081（TrustMRR 验证口径，经 Startup Roll Call 汇总），一年前约 $14K，月增速约 33%。 钱怎么赚的：代码 AGPL 开源、Docker 自托管免费，托管云 $29&#x2F;月起收费；AI Agent 可以直接通过它发帖。开源负责获客，云托管和便利性负责收钱。 怎么复刻：选一个高频运...</div></div></div></a><a class="pagination-related" href="/blog/2026/12/30/research-2026-12-30/" title="每日深度研报 · CreativeClaw · 2026-12-30"><img class="cover" src="/blog/img/covers/research-2026-12-30.svg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-30</div><div class="info-item-2">每日深度研报 · CreativeClaw · 2026-12-30</div></div><div class="info-2"><div class="info-item-1">本期选题来自 2026-12-30 每日简报最高分项目（9.0 分）：MCP 媒体连接器 CreativeClaw。初稿由免费 API 生成，以下数字经逐条核对原始来源，收入均标注来源与可信度，截至 2026-12-30 核对。 一句话结论CreativeClaw 证明的不是「MCP 必然赚钱」，而是两件更具体的事：用量呈爆发式的 AI 产品，用不过期积分预付费能收到订阅制收不到的现金；把产品放进用户已经在用的 AI 助手目录里，分发可以不靠粉丝。但它 12 月的陡增也说明这种收入能涨多快、就可能跌多快，且利润至今无人能证实。  市场规模先说清口径：目前没有可靠的公开测算能给出「MCP 媒体连接器」这一细分的可达市场（TAM），任何具体数字都属编造，本文不给。 能用来判断量级的，是已验证的现金流本身。CreativeClaw 单个产品近 30 天收入 $531,603（截至 2026-12-29，The AI Receipts 汇总 TrustMRR 的 Polar + Dodo Payments 数据，支付验证），说明「在对话里生成图片&#x2F;视频&#x2F;音频并按量付费...</div></div></div></a><a class="pagination-related" href="/blog/2026/12/29/research-2026-12-29/" title="每日深度研报 · Postiz 开源 AI 社媒排期工具变现分析 · 2026-12-29"><img class="cover" src="/blog/img/covers/research-2026-12-29.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-29</div><div class="info-item-2">每日深度研报 · Postiz 开源 AI 社媒排期工具变现分析 · 2026-12-29</div></div><div class="info-2"><div class="info-item-1">本期选题来自 2026-12-29 每日简报最高分项目（8.8 分）：开源 AI 社媒排期工具 Postiz。以下数字均标注来源与可信度，截至 2026-12-29 核对。 一句话结论Postiz 用 AGPL 开源代码换取 GitHub 分发与开发者信任，再用「渠道数阶梯定价 + 全档位 MCP&#x2F;CLI&#x2F;API」把使用量转成订阅收入；它的增长已被多时点 Stripe 验证快照交叉印证，但真正的护城河不在模型或代码，而在 30+ 平台的开发者应用审核与封号风控——这既是它收钱的理由，也是复刻者最容易低估的成本。  市场规模社媒管理赛道的公开测算分歧极大，必须先说清楚口径问题。The Business Research Company 估计 2025 年全球社媒管理市场为 $34.42B、2026 年为 $43.06B；TrendX Insights 则估计 2025 年仅为 $18.45B。两者相差近一倍，且都包含服务收入而非纯软件订阅，因此只能当作量级参考，不能直接当作软件 TAM，更不能当作某个独立产品的可达市场。 对 Postiz 这类工具而言，更贴近现...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/blog/img/avatar.svg" onerror="this.onerror=null;this.src='/blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Simon Yang</div><div class="author-info-description">Simon Yang 的个人博客，记录 AI 工具、创作与日常思考。</div><div class="site-data"><a href="/blog/archives/"><div class="headline">文章</div><div class="length-num">30</div></a><a href="/blog/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/blog/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/yzxiang01" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E6%9C%89%E7%9C%9F%E5%AE%9E%E5%8F%98%E7%8E%B0%E8%AF%81%E6%8D%AE%E7%9A%84-AI-%E9%A1%B9%E7%9B%AE"><span class="toc-number">1.</span> <span class="toc-text">1. 有真实变现证据的 AI 项目</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%909-0-CreativeClaw%EF%BC%9A%E4%B8%80%E4%B8%AA%E4%BA%BA%E5%81%9A-MCP-%E5%AA%92%E4%BD%93%E8%BF%9E%E6%8E%A5%E5%99%A8%EF%BC%8C30-%E5%A4%A9%E6%94%B6-531-603%EF%BC%8CMRR-%E5%8D%B4%E5%8F%AA%E6%9C%89%E7%BA%A6-10-3K"><span class="toc-number">1.1.</span> <span class="toc-text">⭐9.0 CreativeClaw：一个人做 MCP 媒体连接器，30 天收 $531,603，MRR 却只有约 $10.3K</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%908-3-AEO-Engine%EF%BC%9AGEO-%E6%9C%8D%E5%8A%A1%E5%81%9A%E5%88%B0-167-609-MRR%EF%BC%88Stripe-%E9%AA%8C%E8%AF%81%EF%BC%89"><span class="toc-number">1.2.</span> <span class="toc-text">⭐8.3 AEO Engine：GEO 服务做到 $167,609 MRR（Stripe 验证）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%908-2-The-Anti-Job-Board%EF%BC%9A%E8%87%AA%E5%8A%A8%E6%B1%82%E8%81%8C%E5%B7%A5%E5%85%B7-24-661-MRR%E3%80%81740-%E4%B8%AA%E8%AE%A2%E9%98%85"><span class="toc-number">1.3.</span> <span class="toc-text">⭐8.2 The Anti Job Board：自动求职工具 $24,661 MRR、740 个订阅</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%908-0-Respira-for-WordPress%EF%BC%9A%E4%B8%80%E4%BA%BA%E6%8A%8A-AI-%E5%8A%A9%E6%89%8B%E6%8E%A5%E8%BF%9B-WordPress%EF%BC%8C-8-276-MRR"><span class="toc-number">1.4.</span> <span class="toc-text">⭐8.0 Respira for WordPress：一人把 AI 助手接进 WordPress，$8,276 MRR</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%907-6-Aeva-AI%EF%BC%9A%E8%AF%8A%E6%89%80-AI-%E7%94%B5%E8%AF%9D%E5%89%8D%E5%8F%B0-2-4M-ARR%EF%BC%8C700-%E5%A4%9A%E5%AE%B6%E8%AF%8A%E6%89%80"><span class="toc-number">1.5.</span> <span class="toc-text">⭐7.6 Aeva AI：诊所 AI 电话前台 $2.4M ARR，700 多家诊所</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%907-4-Searchable%EF%BC%9AGEO-%E5%B9%B3%E5%8F%B0%E7%AC%AC%E4%B8%80%E5%B9%B4-7-5M-ARR"><span class="toc-number">1.6.</span> <span class="toc-text">⭐7.4 Searchable：GEO 平台第一年 $7.5M ARR</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E6%99%AE%E9%80%9A%E4%BA%BA%E4%BD%8E%E6%88%90%E6%9C%AC%E5%8F%AF%E5%A4%8D%E5%88%BB%E7%9A%84%E7%94%9F%E6%84%8F"><span class="toc-number">2.</span> <span class="toc-text">2. 普通人低成本可复刻的生意</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%908-1-kdpbook-io%EF%BC%9A%E4%B8%80%E4%BA%BA-AI-%E5%87%BA%E4%B9%A6%E5%B7%A5%E4%BD%9C%E5%AE%A4%EF%BC%8C-17-285-MRR%E3%80%81%E6%9C%88%E5%A2%9E-209"><span class="toc-number">2.1.</span> <span class="toc-text">⭐8.1 kdpbook.io：一人 AI 出书工作室，$17,285 MRR、月增 209%</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%907-9-Orion-Edits%EF%BC%9AClaude-MCP-%E8%87%AA%E5%8A%A8%E5%89%AA%E7%9F%AD%E8%A7%86%E9%A2%91%EF%BC%8C30-%E5%A4%A9-47-163%EF%BC%8CMRR-%E5%8F%AA%E6%9C%89-551"><span class="toc-number">2.2.</span> <span class="toc-text">⭐7.9 Orion Edits：Claude MCP 自动剪短视频，30 天 $47,163，MRR 只有 $551</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%906-5-RemodelTotals%EF%BC%9A%E6%8C%89%E9%82%AE%E7%BC%96%E7%9A%84%E8%A3%85%E4%BF%AE%E9%80%A0%E4%BB%B7%E8%AE%A1%E7%AE%97%E5%99%A8%EF%BC%8C%E5%85%8D%E8%B4%B9%E5%B7%A5%E5%85%B7%E5%90%83%E6%90%9C%E7%B4%A2%E6%B5%81%E9%87%8F"><span class="toc-number">2.3.</span> <span class="toc-text">⭐6.5 RemodelTotals：按邮编的装修造价计算器，免费工具吃搜索流量</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E6%B5%B7%E5%A4%96%E5%88%9A%E5%88%9A%E5%87%BA%E7%8E%B0%E7%9A%84%E6%96%B0%E7%8E%A9%E6%B3%95"><span class="toc-number">3.</span> <span class="toc-text">3. 海外刚刚出现的新玩法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%907-8-Claude-Saved-Logins%EF%BC%9A%E8%AE%A9-AI-%E5%A4%8D%E7%94%A8%E7%BD%91%E7%AB%99%E7%99%BB%E5%BD%95%E6%80%81%EF%BC%8CProduct-Hunt-%E5%BD%93%E6%97%A5%E7%AC%AC%E4%B8%80"><span class="toc-number">3.1.</span> <span class="toc-text">⭐7.8 Claude Saved Logins：让 AI 复用网站登录态，Product Hunt 当日第一</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%907-2-Conjuro%EF%BC%9A%E6%8C%89%E9%A1%B9%E7%9B%AE%E6%94%B6%E8%B4%B9%E8%80%8C%E9%9D%9E%E6%8C%89%E5%B8%AD%E4%BD%8D%EF%BC%8C-8-%E6%B4%BB%E8%B7%83%E9%A1%B9%E7%9B%AE"><span class="toc-number">3.2.</span> <span class="toc-text">⭐7.2 Conjuro：按项目收费而非按席位，$8&#x2F;活跃项目</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%907-0-Gordon-World-Model%EF%BC%9A%E7%BB%99%E7%94%B5%E5%95%86%E7%BB%93%E8%B4%A6%E5%81%9A-AI-%E8%B4%AD%E7%89%A9%E8%80%85%E5%8E%8B%E5%8A%9B%E6%B5%8B%E8%AF%95"><span class="toc-number">3.3.</span> <span class="toc-text">⭐7.0 Gordon World Model：给电商结账做 AI 购物者压力测试</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%906-8-TinyASR-by-Telegram%EF%BC%9A35MB-%E7%A6%BB%E7%BA%BF%E8%AF%AD%E9%9F%B3%E8%BD%AC%E6%96%87%E5%AD%97%EF%BC%8C75-%E7%A7%8D%E8%AF%AD%E8%A8%80"><span class="toc-number">3.4.</span> <span class="toc-text">⭐6.8 TinyASR by Telegram：35MB 离线语音转文字，75 种语言</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E8%83%BD%E5%A4%9F%E7%9B%B4%E6%8E%A5%E6%8B%BF%E6%9D%A5%E4%BD%BF%E7%94%A8%E7%9A%84%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7"><span class="toc-number">4.</span> <span class="toc-text">4. 能够直接拿来使用的开源工具</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%907-7-Marlin-4B%EF%BC%9A2-6GB-%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%9E%8B%EF%BC%8C%E5%AE%A3%E7%A7%B0%E6%89%93%E8%B5%A2-24B-%E7%BA%A7%E5%AF%B9%E6%89%8B"><span class="toc-number">4.1.</span> <span class="toc-text">⭐7.7 Marlin-4B：2.6GB 本地模型，宣称打赢 24B 级对手</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%907-5-NVIDIA-NOCA%EF%BC%9A%E8%8B%B1%E4%BC%9F%E8%BE%BE%E5%BC%80%E6%BA%90%E7%94%B5%E8%84%91%E6%93%8D%E4%BD%9C-Agent"><span class="toc-number">4.2.</span> <span class="toc-text">⭐7.5 NVIDIA NOCA：英伟达开源电脑操作 Agent</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%907-3-nobody%EF%BC%9A3-3MB-%E7%BA%AF%E4%BB%A3%E7%A0%81-WebGPU-%E6%95%B0%E5%AD%97%E4%BA%BA%EF%BC%8CMIT-%E5%BC%80%E6%BA%90"><span class="toc-number">4.3.</span> <span class="toc-text">⭐7.3 nobody：3.3MB 纯代码 WebGPU 数字人，MIT 开源</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%906-6-vLLM-Omni-Cloud-TPU-%E5%90%8E%E7%AB%AF%EF%BC%9A%E5%9B%BE%E5%83%8F%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90%E4%B9%9F%E8%83%BD%E8%B7%91-TPU"><span class="toc-number">4.4.</span> <span class="toc-text">⭐6.6 vLLM-Omni Cloud TPU 后端：图像视频生成也能跑 TPU</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E6%9C%89%E6%BD%9C%E5%8A%9B%E5%81%9A%E6%88%90%E7%88%86%E6%AC%BE%E5%86%85%E5%AE%B9%E7%9A%84%E9%80%89%E9%A2%98"><span class="toc-number">5.</span> <span class="toc-text">5. 有潜力做成爆款内容的选题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%907-1-26-%E5%B9%B4%E5%89%8D%E7%9A%84-glibc-%E6%BC%8F%E6%B4%9E%EF%BC%9A%E6%97%A0%E5%AF%86%E7%A0%81%E6%8B%BF-root"><span class="toc-number">5.1.</span> <span class="toc-text">⭐7.1 26 年前的 glibc 漏洞：无密码拿 root</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%907-0-FBI-%E8%B0%83%E6%9F%A5-Google-%E6%9C%80%E5%BC%BA-AI-%E6%A8%A1%E5%9E%8B%E4%BB%A3%E7%A0%81%E8%A2%AB%E7%9B%97"><span class="toc-number">5.2.</span> <span class="toc-text">⭐7.0 FBI 调查 Google 最强 AI 模型代码被盗</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%AD%906-5-1-700-%E7%9B%98-rave-%E7%A3%81%E5%B8%A6%E4%B8%8A%E4%BC%A0-Internet-Archive"><span class="toc-number">5.3.</span> <span class="toc-text">⭐6.5 1,700 盘 rave 磁带上传 Internet Archive</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8A%E5%A4%A9%E6%9C%80%E5%80%BC%E5%BE%97%E5%8A%A8%E6%89%8B%E7%9A%84%E4%B8%80%E4%BB%B6"><span class="toc-number">6.</span> <span class="toc-text">今天最值得动手的一件</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/oss-radar-2027-01-02/" title="开源项目雷达 Top 5 · 2027-01-02"><img src="/blog/img/covers/oss-radar-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="开源项目雷达 Top 5 · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/oss-radar-2027-01-02/" title="开源项目雷达 Top 5 · 2027-01-02">开源项目雷达 Top 5 · 2027-01-02</a><time datetime="2027-01-02T12:58:00.000Z" title="发表于 2027-01-02 20:58:00">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/freebies-2027-01-02-afternoon/" title="每日免费福利 Top 10 · 2027-01-02 下午版"><img src="/blog/img/covers/freebies-2027-01-02-afternoon.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日免费福利 Top 10 · 2027-01-02 下午版"/></a><div class="content"><a class="title" href="/blog/2027/01/02/freebies-2027-01-02-afternoon/" title="每日免费福利 Top 10 · 2027-01-02 下午版">每日免费福利 Top 10 · 2027-01-02 下午版</a><time datetime="2027-01-02T08:27:00.000Z" title="发表于 2027-01-02 16:27:00">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/research-2027-01-02/" title="每日深度研报 · The Anti Job Board · 2027-01-02"><img src="/blog/img/covers/research-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日深度研报 · The Anti Job Board · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/research-2027-01-02/" title="每日深度研报 · The Anti Job Board · 2027-01-02">每日深度研报 · The Anti Job Board · 2027-01-02</a><time datetime="2027-01-02T02:51:44.000Z" title="发表于 2027-01-02 10:51:44">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/freebies-2027-01-02/" title="每日免费福利 Top 10 · 2027-01-02"><img src="/blog/img/covers/freebies-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日免费福利 Top 10 · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/freebies-2027-01-02/" title="每日免费福利 Top 10 · 2027-01-02">每日免费福利 Top 10 · 2027-01-02</a><time datetime="2027-01-02T01:27:00.000Z" title="发表于 2027-01-02 09:27:00">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/briefing-2027-01-02/" title="AI 变现情报简报 · 2027-01-02"><img src="/blog/img/covers/briefing-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="AI 变现情报简报 · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/briefing-2027-01-02/" title="AI 变现情报简报 · 2027-01-02">AI 变现情报简报 · 2027-01-02</a><time datetime="2027-01-02T00:09:47.000Z" title="发表于 2027-01-02 08:09:47">2027-01-02</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2027 By Simon Yang</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/blog/js/utils.js?v=5.7.3"></script><script src="/blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

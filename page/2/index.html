@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Simon Yang 的博客 - 记录、工具与创作</title><meta name="author" content="Simon Yang"><meta name="copyright" content="Simon Yang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Simon Yang 的个人博客，记录 AI 工具、创作与日常思考。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simon Yang 的博客">
+<meta property="og:url" content="https://yzxiang01.github.io/blog/page/2/index.html">
+<meta property="og:site_name" content="Simon Yang 的博客">
+<meta property="og:description" content="Simon Yang 的个人博客，记录 AI 工具、创作与日常思考。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://yzxiang01.github.io/blog/img/avatar.svg">
+<meta property="article:author" content="Simon Yang">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://yzxiang01.github.io/blog/img/avatar.svg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/blog/img/avatar.svg"><link rel="canonical" href="https://yzxiang01.github.io/blog/page/2/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/blog/',
+  algolia: undefined,
+  localSearch: {"path":"/blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Simon Yang 的博客',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'home'
+}</script><link rel="stylesheet" href="/blog/css/custom.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/blog/img/avatar.svg" onerror="this.onerror=null;this.src='/blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/blog/archives/"><div class="headline">文章</div><div class="length-num">30</div></a><a href="/blog/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/blog/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tools/markdown/"><i class="fa-fw fas fa-tools"></i><span> Markdown工具</span></a></div><div class="menus_item"><a class="site-page" href="/blog/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="full_page" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/blog/"><span class="site-name">Simon Yang 的博客</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tools/markdown/"><i class="fa-fw fas fa-tools"></i><span> Markdown工具</span></a></div><div class="menus_item"><a class="site-page" href="/blog/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="site-info"><h1 id="site-title">Simon Yang 的博客</h1><div id="site_social_icons"><a class="social-icon" href="https://github.com/yzxiang01" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts nc" id="recent-posts"><div class="recent-post-items"><div class="recent-post-item"><div class="post_cover left"><a href="/blog/2027/01/01/briefing-2027-01-01/" title="AI 变现情报简报 · 2027-01-01"><img class="post-bg" src="/blog/img/covers/briefing-2027-01-01.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="AI 变现情报简报 · 2027-01-01"></a></div><div class="recent-post-info"><a class="article-title" href="/blog/2027/01/01/briefing-2027-01-01/" title="AI 变现情报简报 · 2027-01-01">AI 变现情报简报 · 2027-01-01</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2027-01-01T00:09:47.000Z" title="发表于 2027-01-01 08:09:47">2027-01-01</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/blog/categories/%E6%AF%8F%E6%97%A5%E7%AE%80%E6%8A%A5/">每日简报</a></span></div><div class="content"> 本期 20 条：有真实变现证据的 AI 项目 5 条、普通人低成本可复刻的生意 4 条、海外新玩法 4 条、可直接使用的开源工具 4 条、爆款内容选题 3 条。评分权重：变现证据强度 35% + 可复刻性&#x2F;低成本 30% + 新鲜度 20% + 内容爆款潜力 15%。收入数字均标注来源、截至时间与可信度；收入不等于利润，模型调用、广告、税费等成本未扣除的会特别说明。  1. 有真实变现证据的 AI 项目⭐9.4 CreativeClaw：住在 Claude&#x2F;ChatGPT 里的创作工作室，近 30 天收 $568,649 发生了什么：CreativeClaw 不做独立 App，而是把图片、视频、音频生成塞进 Claude、ChatGPT 等 AI 助手对话里，用户在聊天窗口里直接出图出片。2026 年 4 月首笔收入只有 $30，12 月单月爆发。 钱是怎么赚的：主要卖预付积分，$10 买 1,000 积分，订阅只是小头。TrustMRR 于 2026-12-31 显示近 30 天收入 $568,649、累计 $956,422，而 MRR 仅 $10,080...</div></div></div><div class="recent-post-item"><div class="post_cover right"><a href="/blog/2026/12/31/freebies-2026-12-31-evening/" title="每日免费福利 Top 10 · 2026-12-31 晚间版"><img class="post-bg" src="/blog/img/covers/freebies-2026-12-31-evening.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日免费福利 Top 10 · 2026-12-31 晚间版"></a></div><div class="recent-post-info"><a class="article-title" href="/blog/2026/12/31/freebies-2026-12-31-evening/" title="每日免费福利 Top 10 · 2026-12-31 晚间版">每日免费福利 Top 10 · 2026-12-31 晚间版</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-31T14:50:00.000Z" title="发表于 2026-12-31 22:50:00">2026-12-31</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/blog/categories/%E6%AF%8F%E6%97%A5%E7%A6%8F%E5%88%A9/">每日福利</a></span></div><div class="content">本期概览：晚间版共 7 条（与今天上午、下午两版去重后，只收新发现及今晚&#x2F;明早截止项，宁缺毋滥不凑数）；最紧急一条是微信小程序成长计划二期今晚截止、但三期明起权益更多（见第 1 条，先看清再决定今晚报还是等明天）；核实来源：官方页实测 7 条 &#x2F; 聚合线索 0 条。 【1】🔥 微信小程序成长计划：二期今晚截止，但三期明起多送 14 亿视频 Token，别被「今晚截止」催着乱报✅ 官方页实测 · 核实于 2026-12-31  福利内容：二期（2026-07-01 至 2026-12-31）为 10 亿文本 Token + 10 万张生图额度，AI 资源包自申请成功起 6 个月有效；无云开发环境者另得 6 个月个人版环境，已有非试用环境者可领 120 元 CloudBase 代金券。官方文档同时已公布三期（2027-01-01 至 2027-06-30）：同样 10 亿文本 Token + 10 万张生图，额外新增 14 亿视频模型 Token（pixverse-video-v7，需在成长计划页面单独领取，不随资源包自动发放）。 价值&#x2F;原价：官方未公...</div></div></div><div class="recent-post-item"><div class="post_cover left"><a href="/blog/2026/12/31/oss-radar-2026-12-31/" title="开源项目雷达 Top 5 · 2026-12-31"><img class="post-bg" src="/blog/img/covers/oss-radar-2026-12-31.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="开源项目雷达 Top 5 · 2026-12-31"></a></div><div class="recent-post-info"><a class="article-title" href="/blog/2026/12/31/oss-radar-2026-12-31/" title="开源项目雷达 Top 5 · 2026-12-31">开源项目雷达 Top 5 · 2026-12-31</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-31T12:58:00.000Z" title="发表于 2026-12-31 20:58:00">2026-12-31</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/blog/categories/%E5%BC%80%E6%BA%90%E9%9B%B7%E8%BE%BE/">开源雷达</a></span></div><div class="content">本期扫了 2026-12-31 当日 GitHub Trending 与 Show HN 当日新项目，按「能直接拿来用 &#x2F; 可变现可复刻 &#x2F; 与 AI 工具、后端与内容创作相关」打分，再逐个打开仓库核实链接、star 数与许可证。前两期已推过的项目不重复，无法核实开源与许可证的项目不入选。star 数与许可证核实于 2026-12-31 20:59（北京时间），来源为各项目 GitHub 仓库页，数字会随时间变化。 1. firecrawl&#x2F;firecrawl —— 给 AI Agent 的网页知识基础设施 链接：https://github.com/firecrawl/firecrawl 一句话：把网页搜索、抓取、整站爬取和结构化抽取做成 Agent 能直接调用的 API 与 MCP，输出干净的 Markdown 或 JSON。 为什么值得看：今日 GitHub Trending 在榜，22 万级 stars 的成熟项目。很多 AI 工具卡在「拿不到干净网页内容」这一步，Firecrawl 提供本地单二进制、云端和自托管三种形态，JavaScrip...</div></div></div><div class="recent-post-item"><div class="post_cover right"><a href="/blog/2026/12/31/freebies-2026-12-31-afternoon/" title="每日免费福利 Top 10 · 2026-12-31 下午版"><img class="post-bg" src="/blog/img/covers/freebies-2026-12-31-afternoon.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日免费福利 Top 10 · 2026-12-31 下午版"></a></div><div class="recent-post-info"><a class="article-title" href="/blog/2026/12/31/freebies-2026-12-31-afternoon/" title="每日免费福利 Top 10 · 2026-12-31 下午版">每日免费福利 Top 10 · 2026-12-31 下午版</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-31T08:40:00.000Z" title="发表于 2026-12-31 16:40:00">2026-12-31</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/blog/categories/%E6%AF%8F%E6%97%A5%E7%A6%8F%E5%88%A9/">每日福利</a></span></div><div class="content">本期概览：共 10 条（均为今天早上版之后新核实到的条目，不重复早上版）；最紧急一条是腾讯云 TokenHub 新人包，2026-12-31 内必须领取（官方未标注具体时刻）；核实来源：官方页实测 7 条、聚合站线索待核实 3 条。所有时间均为北京时间，活动以官方页面当日显示为准。新加坡机房 VPS 今日未发现免费或年付明显低于 $20 的新机会（GreenCloud 预算档约 $25&#x2F;年起、亚洲优化档更高），不拿常规价凑数。 【1】🔥 腾讯云 TokenHub 新人包：每模型 100 万 Token，今天最后领取日，领后 1 年有效⚠️ 聚合站线索待核实 · 核实于 2026-12-31（多家聚合站引用腾讯云官方文档口径一致，领取前在控制台确认）  福利内容：TokenHub 是腾讯云大模型服务平台，一个 API 入口调用混元、DeepSeek、GLM、MiniMax 等模型。每个语言模型、每个多模态理解模型各送 100 万免费 Token；视频模型送 50 积分，Hy3D 3D 生成模型每款送 100–500 积分。 价值&#x2F;原价：每模型 100 万 To...</div></div></div><div class="recent-post-item"><div class="post_cover left"><a href="/blog/2026/12/31/research-2026-12-31/" title="每日深度研报 · Stencil AI · 2026-12-31"><img class="post-bg" src="/blog/img/covers/research-2026-12-31.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日深度研报 · Stencil AI · 2026-12-31"></a></div><div class="recent-post-info"><a class="article-title" href="/blog/2026/12/31/research-2026-12-31/" title="每日深度研报 · Stencil AI · 2026-12-31">每日深度研报 · Stencil AI · 2026-12-31</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-31T02:47:00.000Z" title="发表于 2026-12-31 10:47:00">2026-12-31</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/blog/categories/%E6%AF%8F%E6%97%A5%E6%B7%B1%E5%BA%A6%E7%A0%94%E6%8A%A5/">每日深度研报</a></span></div><div class="content">本期选题来自 2026-12-31 每日简报：最高分 Postiz（9.2）已于 2026-12-29 做过深度研报，因此本期选次高分且未做过的 Stencil AI（8.7）。初稿由免费 API 生成，以下数字经逐条核对原始来源，收入均标注来源与可信度，截至 2026-12-31 核对；收入不等于利润。 一句话结论Stencil AI 以自报的一人团队在 2026 年做到 $582,524 支付验证收入（The AI Receipts 汇总 TrustMRR，RevenueCat+Polar 支付数据，可信度高），核心不是模型多强，而是把 AI 输出做成了纹身师能直接打印转印的行业标准格式，并按工作工具而非消费级应用定价（单订阅约 $28&#x2F;月，该站计算）；但 7 月后月收入进入平台期（支付验证），说明单一垂直行业的天花板来得很快——复刻的正确姿势是迁移到相邻「图必须能直接干活」的垂直行业，而不是正面克隆纹身模板。 市场规模：先厘清口径，别把整个纹身市场当成可达市场先泼冷水。商业研究机构对全球纹身市场的估算口径不一：Fortune Business Insights 估...</div></div></div><div class="recent-post-item"><div class="post_cover right"><a href="/blog/2026/12/31/freebies-2026-12-31/" title="每日免费福利 Top 10 · 2026-12-31"><img class="post-bg" src="/blog/img/covers/freebies-2026-12-31.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日免费福利 Top 10 · 2026-12-31"></a></div><div class="recent-post-info"><a class="article-title" href="/blog/2026/12/31/freebies-2026-12-31/" title="每日免费福利 Top 10 · 2026-12-31">每日免费福利 Top 10 · 2026-12-31</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-31T01:30:00.000Z" title="发表于 2026-12-31 09:30:00">2026-12-31</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/blog/categories/%E6%AF%8F%E6%97%A5%E7%A6%8F%E5%88%A9/">每日福利</a></span></div><div class="content">本期概览：共 10 条；最紧急一条是 Epic《Another Crab’s Treasure》，2027-01-01 00:00（北京时间）截止，今晚跨年前必须领；核实来源：官方页实测 6 条、聚合站线索待核实 4 条。所有时间均为北京时间，活动以官方页面当日显示为准。新加坡机房 VPS 今日未发现免费或年付明显低于 $20 的新机会，不拿常规价凑数。 【1】🔥 Epic《Another Crab’s Treasure》：原价 $29.99，今晚 24:00 前领永久入库✅ 聚合站线索待核实 · 核实于 2026-12-31（Epic 免费游戏数据流多源一致，领取前在商店页确认显示 $0）  福利内容：2024 年水下类魂游戏本体，领取后永久留在 Epic 库，不用今晚下载安装。 价值&#x2F;原价：$29.99。 截止时间：2027-01-01 00:00（12 月 31 日 16:00 UTC）。之后换最后一款神秘游戏（7 天窗口至 1 月 7 日）。 条件标签：免绑卡 · 需 Epic 账号 · 永久入库 额度&#x2F;有效期类型：一次性领取，永久有效。  领取流程...</div></div></div><div class="recent-post-item"><div class="post_cover left"><a href="/blog/2026/12/31/briefing-2026-12-31/" title="AI 变现情报简报 · 2026-12-31"><img class="post-bg" src="/blog/img/covers/briefing-2026-12-31.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="AI 变现情报简报 · 2026-12-31"></a></div><div class="recent-post-info"><a class="article-title" href="/blog/2026/12/31/briefing-2026-12-31/" title="AI 变现情报简报 · 2026-12-31">AI 变现情报简报 · 2026-12-31</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-31T00:10:00.000Z" title="发表于 2026-12-31 08:10:00">2026-12-31</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/blog/categories/%E6%AF%8F%E6%97%A5%E7%AE%80%E6%8A%A5/">每日简报</a></span></div><div class="content"> 本期 20 条：真实变现 6 · 低成本复刻 3 · 海外新玩法 4 · 开源工具 4 · 爆款选题 3。评分按变现证据 35% + 可复刻性 30% + 新鲜度 20% + 爆款潜力 15%。收入数字均标注来源与可信度，截至 2026-12-31 上午核对；收入不等于利润。  1. 有真实变现证据的 AI 项目⭐9.2 Postiz：开源社交排程做到 $586,222 MRR、17,076 个订阅发生了什么：Postiz 是 AI 社交媒体排程工具，2024 年 7 月以 AGPL-3.0 开源上线。截至 2026-12-30 的 TrustMRR 同步数据：MRR $586,222（30 天 +19.0%），活跃订阅 17,076 个，近 30 天收入 $628,839，累计 $2,820,131（Stripe 验证，经 ToolBistro 2026-12-30 转述）。 钱是怎么赚的：开源自托管免费引流，云版订阅收费。用户为多平台排程、AI 生成内容付月费，GitHub 影响力转化为云版客户。 怎么复刻：选一个高频运营动作做开源版获客、云版收费，如多平台发布、评论聚合、...</div></div></div><div class="recent-post-item"><div class="post_cover right"><a href="/blog/2026/12/30/freebies-2026-12-30-evening/" title="每日免费福利 Top 10 · 2026-12-30 晚间版"><img class="post-bg" src="/blog/img/covers/freebies-2026-12-30-evening.svg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日免费福利 Top 10 · 2026-12-30 晚间版"></a></div><div class="recent-post-info"><a class="article-title" href="/blog/2026/12/30/freebies-2026-12-30-evening/" title="每日免费福利 Top 10 · 2026-12-30 晚间版">每日免费福利 Top 10 · 2026-12-30 晚间版</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-30T14:55:00.000Z" title="发表于 2026-12-30 22:55:00">2026-12-30</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/blog/categories/%E6%AF%8F%E6%97%A5%E7%A6%8F%E5%88%A9/">每日福利</a></span></div><div class="content">本期概览：共 8 条（晚间版只收下午版之后新核实到、以及今晚&#x2F;明早&#x2F;12 月 31 日截止的，不重复今天早版 10 条与下午版 7 条，凑不满 10 条不凑数）；最紧急一条是天翼 AI 云电脑免费 1 个月，领取截止口径冲突、最晚按今晚 2026-12-30 24:00 处理；核实来源：官方页实测 5 条、聚合站线索待核实 3 条。所有时间均为北京时间，活动以官方页面当日显示为准。 【1】🔥 天翼 AI 云电脑：4 核 8G 免费 1 个月 + 2500 万 Token，今晚先领 ⚠️ 聚合站线索待核实 · 核实于 2026-12-30（来源 https://clmow.github.io/d/tianyi-cloud-pc-free-month/ 与 https://yangmaogo.cloud/leads/offer-383a343809689479 ；活动入口在微信小程序内，网页无领取页，资格与库存以小程序显示为准）   条件标签：免绑卡 · 需手机号登录 · 需实名（身份证+人脸）· 名下已有云电脑不能领 额度&#x2F;有效期类型：一次性免费 1...</div></div></div><div class="recent-post-item"><div class="post_cover left"><a href="/blog/2026/12/30/oss-radar-2026-12-30/" title="开源项目雷达 Top 5 · 2026-12-30"><img class="post-bg" src="/blog/img/covers/oss-radar-2026-12-30.svg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="开源项目雷达 Top 5 · 2026-12-30"></a></div><div class="recent-post-info"><a class="article-title" href="/blog/2026/12/30/oss-radar-2026-12-30/" title="开源项目雷达 Top 5 · 2026-12-30">开源项目雷达 Top 5 · 2026-12-30</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-30T12:58:00.000Z" title="发表于 2026-12-30 20:58:00">2026-12-30</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/blog/categories/%E5%BC%80%E6%BA%90%E9%9B%B7%E8%BE%BE/">开源雷达</a></span></div><div class="content">本期扫了 2026-12-30 当日 GitHub Trending 与 Show HN 当日新项目，按「能直接拿来用 &#x2F; 可变现可复刻 &#x2F; 与 AI 工具、短视频和内容创作相关」打分，再逐个打开仓库核实链接、star 数与许可证。无法核实开源与许可证的站点不入选，昨日已推过的项目不重复。star 数与许可证核实于 2026-12-30 20:59（北京时间），来源为各项目 GitHub 仓库页，数字会随时间变化。 1. 0x0funky&#x2F;agent-sprite-forge —— 一句话生成 2D 游戏美术与可玩游戏 链接：https://github.com/0x0funky/agent-sprite-forge 一句话：给编码 Agent 用的 Skills，把一句需求变成 2D 游戏角色、动作、地图，甚至浏览器里能直接玩的完整游戏。 为什么值得看：今日 GitHub Trending 第一，单日新增约 2,086 stars。它解决的不是「生成一张图」，而是角色待机、行走、攻击、受击等整套动作帧的一致性，还能导出到 Godot 等引擎，REA...</div></div></div><div class="recent-post-item"><div class="post_cover right"><a href="/blog/2026/12/30/freebies-2026-12-30-afternoon/" title="每日免费福利 Top 10 · 2026-12-30 下午版"><img class="post-bg" src="/blog/img/covers/freebies-2026-12-30-afternoon.svg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日免费福利 Top 10 · 2026-12-30 下午版"></a></div><div class="recent-post-info"><a class="article-title" href="/blog/2026/12/30/freebies-2026-12-30-afternoon/" title="每日免费福利 Top 10 · 2026-12-30 下午版">每日免费福利 Top 10 · 2026-12-30 下午版</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-30T08:40:00.000Z" title="发表于 2026-12-30 16:40:00">2026-12-30</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/blog/categories/%E6%AF%8F%E6%97%A5%E7%A6%8F%E5%88%A9/">每日福利</a></span></div><div class="content">本期概览：共 7 条（下午版只收今早版之后新出现或新核实到的，不重复今早版 10 条，凑不满 10 条不凑数）；最紧急一条是中国广电 50GB&#x2F;月流量包，2026-12-31 截止领取（StepFun 新人额度同为 12 月 31 日截止且当天到期）；核实来源：官方页实测 3 条、聚合站线索待核实 4 条。所有时间均为北京时间，活动以官方页面当日显示为准。 【1】🔥 中国广电存量回馈：50GB&#x2F;月连送 12 个月，12 月 31 日前领 ✅ 官方页实测 · 核实于 2026-12-30（活动领取页 https://dwz.cn/mq0pdNkz 显示「存量用户回馈50GB流量包（12个月）」「领取成功后立即生效，连续赠送12个月」；资格细节来自论坛实测帖 https://linux.do/t/topic/3450153 ）   条件标签：需中国广电号码 · 月费至少 19 元的套餐 · 部分省份不支持（如北京实测不行）· 免绑卡 额度&#x2F;有效期类型：每月刷新 50GB，连续 12 个月（合计 600GB）；领取截止 2026-12-31（活动短信写「...</div></div></div></div><nav id="pagination"><div class="pagination"><a class="extend prev" rel="prev" href="/blog/"><i class="fas fa-chevron-left fa-fw"></i></a><a class="page-number" href="/blog/">1</a><span class="page-number current">2</span><a class="page-number" href="/blog/page/3/#content-inner">3</a><a class="extend next" rel="next" href="/blog/page/3/#content-inner"><i class="fas fa-chevron-right fa-fw"></i></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/blog/img/avatar.svg" onerror="this.onerror=null;this.src='/blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Simon Yang</div><div class="author-info-description">Simon Yang 的个人博客，记录 AI 工具、创作与日常思考。</div><div class="site-data"><a href="/blog/archives/"><div class="headline">文章</div><div class="length-num">30</div></a><a href="/blog/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/blog/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/yzxiang01" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/oss-radar-2027-01-02/" title="开源项目雷达 Top 5 · 2027-01-02"><img src="/blog/img/covers/oss-radar-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="开源项目雷达 Top 5 · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/oss-radar-2027-01-02/" title="开源项目雷达 Top 5 · 2027-01-02">开源项目雷达 Top 5 · 2027-01-02</a><time datetime="2027-01-02T12:58:00.000Z" title="发表于 2027-01-02 20:58:00">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/freebies-2027-01-02-afternoon/" title="每日免费福利 Top 10 · 2027-01-02 下午版"><img src="/blog/img/covers/freebies-2027-01-02-afternoon.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日免费福利 Top 10 · 2027-01-02 下午版"/></a><div class="content"><a class="title" href="/blog/2027/01/02/freebies-2027-01-02-afternoon/" title="每日免费福利 Top 10 · 2027-01-02 下午版">每日免费福利 Top 10 · 2027-01-02 下午版</a><time datetime="2027-01-02T08:27:00.000Z" title="发表于 2027-01-02 16:27:00">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/research-2027-01-02/" title="每日深度研报 · The Anti Job Board · 2027-01-02"><img src="/blog/img/covers/research-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日深度研报 · The Anti Job Board · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/research-2027-01-02/" title="每日深度研报 · The Anti Job Board · 2027-01-02">每日深度研报 · The Anti Job Board · 2027-01-02</a><time datetime="2027-01-02T02:51:44.000Z" title="发表于 2027-01-02 10:51:44">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/freebies-2027-01-02/" title="每日免费福利 Top 10 · 2027-01-02"><img src="/blog/img/covers/freebies-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日免费福利 Top 10 · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/freebies-2027-01-02/" title="每日免费福利 Top 10 · 2027-01-02">每日免费福利 Top 10 · 2027-01-02</a><time datetime="2027-01-02T01:27:00.000Z" title="发表于 2027-01-02 09:27:00">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/briefing-2027-01-02/" title="AI 变现情报简报 · 2027-01-02"><img src="/blog/img/covers/briefing-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="AI 变现情报简报 · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/briefing-2027-01-02/" title="AI 变现情报简报 · 2027-01-02">AI 变现情报简报 · 2027-01-02</a><time datetime="2027-01-02T00:09:47.000Z" title="发表于 2027-01-02 08:09:47">2027-01-02</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline"><i class="fas fa-folder-open"></i><span>分类</span></div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/blog/categories/%E5%BC%80%E6%BA%90%E9%9B%B7%E8%BE%BE/"><span class="card-category-list-name">开源雷达</span><span class="card-category-list-count">5</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/blog/categories/%E6%AF%8F%E6%97%A5%E6%B7%B1%E5%BA%A6%E7%A0%94%E6%8A%A5/"><span class="card-category-list-name">每日深度研报</span><span class="card-category-list-count">5</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/blog/categories/%E6%AF%8F%E6%97%A5%E7%A6%8F%E5%88%A9/"><span class="card-category-list-name">每日福利</span><span class="card-category-list-count">14</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/blog/categories/%E6%AF%8F%E6%97%A5%E7%AE%80%E6%8A%A5/"><span class="card-category-list-name">每日简报</span><span class="card-category-list-count">5</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/blog/tags/%E6%B1%82%E8%81%8C%E5%B7%A5%E5%85%B7/" style="font-size: 1.1em; color: #999">求职工具</a> <a href="/blog/tags/AI%E5%8F%98%E7%8E%B0/" style="font-size: 1.37em; color: #99a4b2">AI变现</a> <a href="/blog/tags/AI%E5%B7%A5%E5%85%B7/" style="font-size: 1.23em; color: #999ea6">AI工具</a> <a href="/blog/tags/%E5%B7%A5%E5%85%B7/" style="font-size: 1.1em; color: #999">工具</a> <a href="/blog/tags/%E6%83%85%E6%8A%A5%E7%AE%80%E6%8A%A5/" style="font-size: 1.23em; color: #999ea6">情报简报</a> <a href="/blog/tags/GitHub/" style="font-size: 1.23em; color: #999ea6">GitHub</a> <a href="/blog/tags/%E5%88%9B%E6%84%8F%E5%B7%A5%E5%85%B7/" style="font-size: 1.1em; color: #999">创意工具</a> <a href="/blog/tags/Markdown/" style="font-size: 1.1em; color: #999">Markdown</a> <a href="/blog/tags/%E6%B7%B1%E5%BA%A6%E7%A0%94%E6%8A%A5/" style="font-size: 1.23em; color: #999ea6">深度研报</a> <a href="/blog/tags/MCP/" style="font-size: 1.1em; color: #999">MCP</a> <a href="/blog/tags/%E5%85%8D%E8%B4%B9%E7%A6%8F%E5%88%A9/" style="font-size: 1.5em; color: #99a9bf">免费福利</a> <a href="/blog/tags/%E5%BC%80%E6%BA%90/" style="font-size: 1.1em; color: #999">开源</a> <a href="/blog/tags/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/" style="font-size: 1.23em; color: #999ea6">开源项目</a> <a href="/blog/tags/%E5%9E%82%E7%9B%B4%E5%B7%A5%E5%85%B7/" style="font-size: 1.1em; color: #999">垂直工具</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline"><i class="fas fa-archive"></i><span>归档</span></div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/blog/archives/2027/01/">
+            <span class="card-archive-list-date">
+              一月 2027
+            </span>
+            <span class="card-archive-list-count">11</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/blog/archives/2026/12/">
+            <span class="card-archive-list-date">
+              十二月 2026
+            </span>
+            <span class="card-archive-list-count">19</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">30</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2027-01-02T13:01:04.706Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2027 By Simon Yang</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/blog/js/utils.js?v=5.7.3"></script><script src="/blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

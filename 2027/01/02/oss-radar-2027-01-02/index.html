@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>开源项目雷达 Top 5 · 2027-01-02 | Simon Yang 的博客</title><meta name="author" content="Simon Yang"><meta name="copyright" content="Simon Yang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本期扫了 2027-01-02 当日 GitHub Trending 与 Show HN 当日新项目，按「能直接拿来用 &#x2F; 可变现可复刻 &#x2F; 与 AI 工具、后端与内容创作相关」打分，再逐个核实链接、star 数与许可证。前几期已推过的项目不重复。star 数与许可证核实于 2027-01-02 21:00（北京时间），来源为各项目 GitHub 仓库页。 1. unsloth">
+<meta property="og:type" content="article">
+<meta property="og:title" content="开源项目雷达 Top 5 · 2027-01-02">
+<meta property="og:url" content="https://yzxiang01.github.io/blog/2027/01/02/oss-radar-2027-01-02/index.html">
+<meta property="og:site_name" content="Simon Yang 的博客">
+<meta property="og:description" content="本期扫了 2027-01-02 当日 GitHub Trending 与 Show HN 当日新项目，按「能直接拿来用 &#x2F; 可变现可复刻 &#x2F; 与 AI 工具、后端与内容创作相关」打分，再逐个核实链接、star 数与许可证。前几期已推过的项目不重复。star 数与许可证核实于 2027-01-02 21:00（北京时间），来源为各项目 GitHub 仓库页。 1. unsloth">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://yzxiang01.github.io/blog/img/covers/oss-radar-2027-01-02.jpg">
+<meta property="article:published_time" content="2027-01-02T12:58:00.000Z">
+<meta property="article:modified_time" content="2027-01-02T13:01:00.353Z">
+<meta property="article:author" content="Simon Yang">
+<meta property="article:tag" content="AI工具">
+<meta property="article:tag" content="GitHub">
+<meta property="article:tag" content="开源项目">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://yzxiang01.github.io/blog/img/covers/oss-radar-2027-01-02.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "开源项目雷达 Top 5 · 2027-01-02",
+  "url": "https://yzxiang01.github.io/blog/2027/01/02/oss-radar-2027-01-02/",
+  "image": "https://yzxiang01.github.io/blog/img/covers/oss-radar-2027-01-02.jpg",
+  "datePublished": "2027-01-02T12:58:00.000Z",
+  "dateModified": "2027-01-02T13:01:00.353Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Simon Yang",
+      "url": "https://yzxiang01.github.io/blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/blog/img/avatar.svg"><link rel="canonical" href="https://yzxiang01.github.io/blog/2027/01/02/oss-radar-2027-01-02/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/blog/',
+  algolia: undefined,
+  localSearch: {"path":"/blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '开源项目雷达 Top 5 · 2027-01-02',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/blog/css/custom.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/blog/img/avatar.svg" onerror="this.onerror=null;this.src='/blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/blog/archives/"><div class="headline">文章</div><div class="length-num">30</div></a><a href="/blog/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/blog/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tools/markdown/"><i class="fa-fw fas fa-tools"></i><span> Markdown工具</span></a></div><div class="menus_item"><a class="site-page" href="/blog/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/blog/img/covers/oss-radar-2027-01-02.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/blog/"><span class="site-name">Simon Yang 的博客</span></a><a class="nav-page-title" href="/blog/"><span class="site-name">开源项目雷达 Top 5 · 2027-01-02</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tools/markdown/"><i class="fa-fw fas fa-tools"></i><span> Markdown工具</span></a></div><div class="menus_item"><a class="site-page" href="/blog/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">开源项目雷达 Top 5 · 2027-01-02</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2027-01-02T12:58:00.000Z" title="发表于 2027-01-02 20:58:00">2027-01-02</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2027-01-02T13:01:00.353Z" title="更新于 2027-01-02 21:01:00">2027-01-02</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/blog/categories/%E5%BC%80%E6%BA%90%E9%9B%B7%E8%BE%BE/">开源雷达</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>本期扫了 2027-01-02 当日 GitHub Trending 与 Show HN 当日新项目，按「能直接拿来用 &#x2F; 可变现可复刻 &#x2F; 与 AI 工具、后端与内容创作相关」打分，再逐个核实链接、star 数与许可证。前几期已推过的项目不重复。star 数与许可证核实于 2027-01-02 21:00（北京时间），来源为各项目 GitHub 仓库页。</p>
+<h2 id="1-unslothai-unsloth-——-本地跑和训-LLM-与扩散模型"><a href="#1-unslothai-unsloth-——-本地跑和训-LLM-与扩散模型" class="headerlink" title="1. unslothai&#x2F;unsloth —— 本地跑和训 LLM 与扩散模型"></a>1. unslothai&#x2F;unsloth —— 本地跑和训 LLM 与扩散模型</h2><ul>
+<li>链接：<a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth">https://github.com/unslothai/unsloth</a></li>
+<li>一句话：在本机运行和微调 LLM 与扩散模型，支持 GGUF、MLX、FLUX 等。</li>
+<li>为什么值得看：今日 Trending 在榜，约 8.7 万 stars。把模型下载、本地推理、LoRA&#x2F;QLoRA 微调和导出部署收进一个工具，本地模型能省按量费用，也能处理不便上云的数据。</li>
+<li>怎么直接用 &#x2F; 变现：装桌面版或 Python 包，选量化小模型跑通，再用自己的语料微调垂直模型；给团队做私有化部署、行业语料微调可收费。注意核心包 Apache-2.0，Studio&#x2F;Desktop 等部分 AGPL-3.0，对外服务前分清组件。</li>
+<li>数据：86,740 stars · Python · Apache-2.0（核心）&#x2F; AGPL-3.0（部分）</li>
+</ul>
+<h2 id="2-google-osv-scanner-——-Google-的依赖漏洞扫描器"><a href="#2-google-osv-scanner-——-Google-的依赖漏洞扫描器" class="headerlink" title="2. google&#x2F;osv-scanner —— Google 的依赖漏洞扫描器"></a>2. google&#x2F;osv-scanner —— Google 的依赖漏洞扫描器</h2><ul>
+<li>链接：<a target="_blank" rel="noopener" href="https://github.com/google/osv-scanner">https://github.com/google/osv-scanner</a></li>
+<li>一句话：用 OSV.dev 数据库扫描依赖、容器镜像与许可证，找出已知漏洞。</li>
+<li>为什么值得看：今日 Trending 在榜，1.28 万 stars，Apache-2.0。支持多语言与 npm、pip、Maven、Cargo 等包管理器，有调用分析减误报、离线扫描和引导式修复，适合进 CI。</li>
+<li>怎么直接用 &#x2F; 变现：下载预编译二进制先扫自己的仓库，再接官方 GitHub Action；给中小团队做依赖安全巡检、CI 门禁代部署可收费。</li>
+<li>数据：12,801 stars · Go · Apache-2.0 许可证</li>
+</ul>
+<h2 id="3-t8y2-motty-——-SSH、SFTP、远程桌面与-AI-助手装进一个窗口"><a href="#3-t8y2-motty-——-SSH、SFTP、远程桌面与-AI-助手装进一个窗口" class="headerlink" title="3. t8y2&#x2F;motty —— SSH、SFTP、远程桌面与 AI 助手装进一个窗口"></a>3. t8y2&#x2F;motty —— SSH、SFTP、远程桌面与 AI 助手装进一个窗口</h2><ul>
+<li>链接：<a target="_blank" rel="noopener" href="https://github.com/t8y2/motty">https://github.com/t8y2/motty</a></li>
+<li>一句话：原生桌面 SSH 客户端，终端、SFTP、端口转发、VNC&#x2F;RDP、AI 助手与 MCP 同窗，还有 Docker 浏览器版。</li>
+<li>为什么值得看：今日 Trending 在榜，7,255 stars，Apache-2.0。主机可从 OpenSSH config 导入，密码进 AES-256-GCM 保险库，Docker 版适合 NAS 或无头服务器浏览器打开。</li>
+<li>怎么直接用 &#x2F; 变现：下载安装包直接用，或 Docker 起浏览器版；团队统一远程运维入口、自托管运维面板部署都是落地方式。浏览器版对外暴露前务必加 TLS 并设强密码。</li>
+<li>数据：7,255 stars · Go · Apache-2.0 许可证</li>
+</ul>
+<h2 id="4-AlexsJones-llmfit-——-一条命令测出本机能跑哪些大模型"><a href="#4-AlexsJones-llmfit-——-一条命令测出本机能跑哪些大模型" class="headerlink" title="4. AlexsJones&#x2F;llmfit —— 一条命令测出本机能跑哪些大模型"></a>4. AlexsJones&#x2F;llmfit —— 一条命令测出本机能跑哪些大模型</h2><ul>
+<li>链接：<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit">https://github.com/AlexsJones/llmfit</a></li>
+<li>一句话：检测 CPU、内存、GPU 与显存，从数百个模型中推荐本机跑得动的量化版本。</li>
+<li>为什么值得看：今日 Trending 在榜，4.27 万 stars，MIT。按质量、速度、适配度、上下文打分，还有 TUI、Web 界面、REST API 与集群规划，选型不用试错下载几十 GB。</li>
+<li>怎么直接用 &#x2F; 变现：<code>uvx llmfit</code> 直接跑推荐；做本地 AI 部署咨询、硬件选型报告可作标准检测环节，也能用 JSON 输出接进部署流水线自动选型。</li>
+<li>数据：42,662 stars · Rust · MIT 许可证</li>
+</ul>
+<h2 id="5-NVIDIA-SkillEvaluator-——-给-AI-Agent-技能做质量与安全体检"><a href="#5-NVIDIA-SkillEvaluator-——-给-AI-Agent-技能做质量与安全体检" class="headerlink" title="5. NVIDIA&#x2F;SkillEvaluator —— 给 AI Agent 技能做质量与安全体检"></a>5. NVIDIA&#x2F;SkillEvaluator —— 给 AI Agent 技能做质量与安全体检</h2><ul>
+<li>链接：<a target="_blank" rel="noopener" href="https://github.com/NVIDIA/SkillEvaluator">https://github.com/NVIDIA/SkillEvaluator</a></li>
+<li>一句话：NVIDIA 开源的多层评估框架，检查 Agent 技能&#x2F;插件的质量、安全、重叠、兼容性与真实效果。</li>
+<li>为什么值得看：今日 Trending 在榜，6,218 stars，Apache-2.0。有 500+ 静态规则、无需密钥的 Tier 1 检查、可复用 CI 模板，还能对比装技能前后的任务结果。</li>
+<li>怎么直接用 &#x2F; 变现：<code>pip install skillevaluator</code> 后先给自己的技能打分，再用 ci init 接进仓库；给团队做技能库审计、Agent 工具链治理可收费。</li>
+<li>数据：6,218 stars · Python · Apache-2.0 许可证</li>
+</ul>
+<hr>
+<p>本期说明：候选来自当日 GitHub Trending 与 Show HN，先用免费 API 打分排序，再逐个核实 star 数与许可证后入选。许可证与 star 数以各仓库页为准，使用前请阅读许可证原文，远程运维与安全工具只可用于自有或已授权环境。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://yzxiang01.github.io/blog">Simon Yang</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://yzxiang01.github.io/blog/2027/01/02/oss-radar-2027-01-02/">https://yzxiang01.github.io/blog/2027/01/02/oss-radar-2027-01-02/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://yzxiang01.github.io/blog" target="_blank">Simon Yang 的博客</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/blog/tags/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">开源项目</a><a class="post-meta__tags" href="/blog/tags/GitHub/">GitHub</a><a class="post-meta__tags" href="/blog/tags/AI%E5%B7%A5%E5%85%B7/">AI工具</a></div><div class="post-share"><div class="social-share" data-image="/blog/img/covers/oss-radar-2027-01-02.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/blog/2027/01/02/freebies-2027-01-02-afternoon/" title="每日免费福利 Top 10 · 2027-01-02 下午版"><img class="cover" src="/blog/img/covers/freebies-2027-01-02-afternoon.jpg" onerror="onerror=null;src='/blog/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">每日免费福利 Top 10 · 2027-01-02 下午版</div></div><div class="info-2"><div class="info-item-1">本期概览：下午版共 10 条，均为今早版之后新出现或新核实到的福利；最紧急一条是 Perplexity Computer 100,000 bonus credits（约 $1,000），2027-01-03 15:59（北京时间）过期；核实来源：官方页实测 8 条 &#x2F; 聚合线索 2 条。新加坡 VPS 本期无年付明显低于 $20 的在售特价，不凑数。 【1】🔥 Perplexity Computer 送 100,000 credits：约 $1,000，明天 15:59 过期（付费计划）✅ 官方页实测 · 核实于 2027-01-02  福利内容：付费 Pro &#x2F; Max（及自助 Enterprise Pro&#x2F;Max）订阅者获得一次性 100,000 Computer bonus credits，用于从 Mac app、Windows app 或 Perplexity CLI 发出的 Computer 任务；另外至 1 月 31 日，在桌面 app&#x2F;CLI 里手动选 DeepSeek V4.1 Flash 1214 或 Amazon Er...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/blog/2026/12/30/oss-radar-2026-12-30/" title="开源项目雷达 Top 5 · 2026-12-30"><img class="cover" src="/blog/img/covers/oss-radar-2026-12-30.svg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-30</div><div class="info-item-2">开源项目雷达 Top 5 · 2026-12-30</div></div><div class="info-2"><div class="info-item-1">本期扫了 2026-12-30 当日 GitHub Trending 与 Show HN 当日新项目，按「能直接拿来用 &#x2F; 可变现可复刻 &#x2F; 与 AI 工具、短视频和内容创作相关」打分，再逐个打开仓库核实链接、star 数与许可证。无法核实开源与许可证的站点不入选，昨日已推过的项目不重复。star 数与许可证核实于 2026-12-30 20:59（北京时间），来源为各项目 GitHub 仓库页，数字会随时间变化。 1. 0x0funky&#x2F;agent-sprite-forge —— 一句话生成 2D 游戏美术与可玩游戏 链接：https://github.com/0x0funky/agent-sprite-forge 一句话：给编码 Agent 用的 Skills，把一句需求变成 2D 游戏角色、动作、地图，甚至浏览器里能直接玩的完整游戏。 为什么值得看：今日 GitHub Trending 第一，单日新增约 2,086 stars。它解决的不是「生成一张图」，而是角色待机、行走、攻击、受击等整套动作帧的一致性，还能导出到 Godot 等引擎，REA...</div></div></div></a><a class="pagination-related" href="/blog/2026/12/29/oss-radar-2026-12-29/" title="开源项目雷达 Top 5 · 2026-12-29"><img class="cover" src="/blog/img/covers/oss-radar-2026-12-29.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-29</div><div class="info-item-2">开源项目雷达 Top 5 · 2026-12-29</div></div><div class="info-2"><div class="info-item-1">本期扫了 2026-12-29 当日 GitHub Trending 与 Show HN 当日新项目，按「能直接拿来用 &#x2F; 可变现可复刻 &#x2F; 与 AI 工具和内容创作相关」打分，再逐个打开仓库核实链接、star 数与许可证。无法核实开源与许可证的闭源站点不入选；有明显滥用风险的项目不入选。star 数与许可证核实于 2026-12-29 20:59（北京时间），来源为各项目 GitHub 仓库页，数字会随时间变化。 1. lusor-ai&#x2F;lusor —— 让 AI Agent 直接操作真手机 链接：https://github.com/lusor-ai/lusor 一句话：把 Agent 带到移动端，本地或云端驱动真实 iPhone &#x2F; Android 上的 App，而不是模拟器。 为什么值得看：很多 App 只有移动端、没有网页版，桌面浏览器自动化够不着。Lusor 本地 CLI 可通过 Wi-Fi &#x2F; USB 的 adb 连 Android，无需注册账号；也能接 MCP 给各类编码 Agent 用，确定性脚本跑已知流程、界面...</div></div></div></a><a class="pagination-related" href="/blog/2027/01/01/oss-radar-2027-01-01/" title="开源项目雷达 Top 5 · 2027-01-01"><img class="cover" src="/blog/img/covers/oss-radar-2027-01-01.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-01</div><div class="info-item-2">开源项目雷达 Top 5 · 2027-01-01</div></div><div class="info-2"><div class="info-item-1">本期扫了 2027-01-01 当日 GitHub Trending 与 Show HN 当日新项目，按「能直接拿来用 &#x2F; 可变现可复刻 &#x2F; 与 AI 工具、后端与内容创作相关」打分，再逐个打开仓库核实链接、star 数与许可证。前几期已推过的项目不重复，无法核实开源与许可证的项目不入选。star 数与许可证核实于 2027-01-01 21:00（北京时间），来源为各项目 GitHub 仓库页，数字会随时间变化。 1. nexu-io&#x2F;openmotion —— 参考视频一键复刻成可编辑动效，开源版 CapCut 链接：https://github.com/nexu-io/openmotion 一句话：把参考视频拆成镜头与转场，用自己的品牌套件重建成可编辑的动态图形项目，导出适配 YouTube、Shorts、Reels、TikTok 的 MP4。 为什么值得看：今日 GitHub Trending 在榜，2.1 万 stars，Apache-2.0。短视频最耗时的不是剪，而是「照着爆款结构重做一版」；它有 300+ 份 Motion.md 指南描...</div></div></div></a><a class="pagination-related" href="/blog/2026/12/31/oss-radar-2026-12-31/" title="开源项目雷达 Top 5 · 2026-12-31"><img class="cover" src="/blog/img/covers/oss-radar-2026-12-31.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-31</div><div class="info-item-2">开源项目雷达 Top 5 · 2026-12-31</div></div><div class="info-2"><div class="info-item-1">本期扫了 2026-12-31 当日 GitHub Trending 与 Show HN 当日新项目，按「能直接拿来用 &#x2F; 可变现可复刻 &#x2F; 与 AI 工具、后端与内容创作相关」打分，再逐个打开仓库核实链接、star 数与许可证。前两期已推过的项目不重复，无法核实开源与许可证的项目不入选。star 数与许可证核实于 2026-12-31 20:59（北京时间），来源为各项目 GitHub 仓库页，数字会随时间变化。 1. firecrawl&#x2F;firecrawl —— 给 AI Agent 的网页知识基础设施 链接：https://github.com/firecrawl/firecrawl 一句话：把网页搜索、抓取、整站爬取和结构化抽取做成 Agent 能直接调用的 API 与 MCP，输出干净的 Markdown 或 JSON。 为什么值得看：今日 GitHub Trending 在榜，22 万级 stars 的成熟项目。很多 AI 工具卡在「拿不到干净网页内容」这一步，Firecrawl 提供本地单二进制、云端和自托管三种形态，JavaScrip...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/blog/img/avatar.svg" onerror="this.onerror=null;this.src='/blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Simon Yang</div><div class="author-info-description">Simon Yang 的个人博客，记录 AI 工具、创作与日常思考。</div><div class="site-data"><a href="/blog/archives/"><div class="headline">文章</div><div class="length-num">30</div></a><a href="/blog/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/blog/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/yzxiang01" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-unslothai-unsloth-%E2%80%94%E2%80%94-%E6%9C%AC%E5%9C%B0%E8%B7%91%E5%92%8C%E8%AE%AD-LLM-%E4%B8%8E%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B"><span class="toc-number">1.</span> <span class="toc-text">1. unslothai&#x2F;unsloth —— 本地跑和训 LLM 与扩散模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-google-osv-scanner-%E2%80%94%E2%80%94-Google-%E7%9A%84%E4%BE%9D%E8%B5%96%E6%BC%8F%E6%B4%9E%E6%89%AB%E6%8F%8F%E5%99%A8"><span class="toc-number">2.</span> <span class="toc-text">2. google&#x2F;osv-scanner —— Google 的依赖漏洞扫描器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-t8y2-motty-%E2%80%94%E2%80%94-SSH%E3%80%81SFTP%E3%80%81%E8%BF%9C%E7%A8%8B%E6%A1%8C%E9%9D%A2%E4%B8%8E-AI-%E5%8A%A9%E6%89%8B%E8%A3%85%E8%BF%9B%E4%B8%80%E4%B8%AA%E7%AA%97%E5%8F%A3"><span class="toc-number">3.</span> <span class="toc-text">3. t8y2&#x2F;motty —— SSH、SFTP、远程桌面与 AI 助手装进一个窗口</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-AlexsJones-llmfit-%E2%80%94%E2%80%94-%E4%B8%80%E6%9D%A1%E5%91%BD%E4%BB%A4%E6%B5%8B%E5%87%BA%E6%9C%AC%E6%9C%BA%E8%83%BD%E8%B7%91%E5%93%AA%E4%BA%9B%E5%A4%A7%E6%A8%A1%E5%9E%8B"><span class="toc-number">4.</span> <span class="toc-text">4. AlexsJones&#x2F;llmfit —— 一条命令测出本机能跑哪些大模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-NVIDIA-SkillEvaluator-%E2%80%94%E2%80%94-%E7%BB%99-AI-Agent-%E6%8A%80%E8%83%BD%E5%81%9A%E8%B4%A8%E9%87%8F%E4%B8%8E%E5%AE%89%E5%85%A8%E4%BD%93%E6%A3%80"><span class="toc-number">5.</span> <span class="toc-text">5. NVIDIA&#x2F;SkillEvaluator —— 给 AI Agent 技能做质量与安全体检</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/oss-radar-2027-01-02/" title="开源项目雷达 Top 5 · 2027-01-02"><img src="/blog/img/covers/oss-radar-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="开源项目雷达 Top 5 · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/oss-radar-2027-01-02/" title="开源项目雷达 Top 5 · 2027-01-02">开源项目雷达 Top 5 · 2027-01-02</a><time datetime="2027-01-02T12:58:00.000Z" title="发表于 2027-01-02 20:58:00">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/freebies-2027-01-02-afternoon/" title="每日免费福利 Top 10 · 2027-01-02 下午版"><img src="/blog/img/covers/freebies-2027-01-02-afternoon.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日免费福利 Top 10 · 2027-01-02 下午版"/></a><div class="content"><a class="title" href="/blog/2027/01/02/freebies-2027-01-02-afternoon/" title="每日免费福利 Top 10 · 2027-01-02 下午版">每日免费福利 Top 10 · 2027-01-02 下午版</a><time datetime="2027-01-02T08:27:00.000Z" title="发表于 2027-01-02 16:27:00">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/research-2027-01-02/" title="每日深度研报 · The Anti Job Board · 2027-01-02"><img src="/blog/img/covers/research-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日深度研报 · The Anti Job Board · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/research-2027-01-02/" title="每日深度研报 · The Anti Job Board · 2027-01-02">每日深度研报 · The Anti Job Board · 2027-01-02</a><time datetime="2027-01-02T02:51:44.000Z" title="发表于 2027-01-02 10:51:44">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/freebies-2027-01-02/" title="每日免费福利 Top 10 · 2027-01-02"><img src="/blog/img/covers/freebies-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日免费福利 Top 10 · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/freebies-2027-01-02/" title="每日免费福利 Top 10 · 2027-01-02">每日免费福利 Top 10 · 2027-01-02</a><time datetime="2027-01-02T01:27:00.000Z" title="发表于 2027-01-02 09:27:00">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/briefing-2027-01-02/" title="AI 变现情报简报 · 2027-01-02"><img src="/blog/img/covers/briefing-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="AI 变现情报简报 · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/briefing-2027-01-02/" title="AI 变现情报简报 · 2027-01-02">AI 变现情报简报 · 2027-01-02</a><time datetime="2027-01-02T00:09:47.000Z" title="发表于 2027-01-02 08:09:47">2027-01-02</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2027 By Simon Yang</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/blog/js/utils.js?v=5.7.3"></script><script src="/blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

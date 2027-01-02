@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>每日深度研报 · Postiz 开源 AI 社媒排期工具变现分析 · 2026-12-29 | Simon Yang 的博客</title><meta name="author" content="Simon Yang"><meta name="copyright" content="Simon Yang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本文深度拆解开源 AI 社媒排期工具 Postiz 的变现模式与增长逻辑。基于 Stripe 支付验证快照，分析其 $574K MRR 背后的开源获客、渠道阶梯定价、MCP 接口及平台风控成本，为独立开发者提供可参考的复刻路径与动手建议。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="每日深度研报 · Postiz 开源 AI 社媒排期工具变现分析 · 2026-12-29">
+<meta property="og:url" content="https://yzxiang01.github.io/blog/2026/12/29/research-2026-12-29/index.html">
+<meta property="og:site_name" content="Simon Yang 的博客">
+<meta property="og:description" content="本文深度拆解开源 AI 社媒排期工具 Postiz 的变现模式与增长逻辑。基于 Stripe 支付验证快照，分析其 $574K MRR 背后的开源获客、渠道阶梯定价、MCP 接口及平台风控成本，为独立开发者提供可参考的复刻路径与动手建议。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://yzxiang01.github.io/blog/img/covers/research-2026-12-29.jpg">
+<meta property="article:published_time" content="2026-12-29T02:47:00.000Z">
+<meta property="article:modified_time" content="2026-12-30T07:25:15.611Z">
+<meta property="article:author" content="Simon Yang">
+<meta property="article:tag" content="AI变现">
+<meta property="article:tag" content="开源">
+<meta property="article:tag" content="深度研报">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://yzxiang01.github.io/blog/img/covers/research-2026-12-29.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "每日深度研报 · Postiz 开源 AI 社媒排期工具变现分析 · 2026-12-29",
+  "url": "https://yzxiang01.github.io/blog/2026/12/29/research-2026-12-29/",
+  "image": "https://yzxiang01.github.io/blog/img/covers/research-2026-12-29.jpg",
+  "datePublished": "2026-12-29T02:47:00.000Z",
+  "dateModified": "2026-12-30T07:25:15.611Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Simon Yang",
+      "url": "https://yzxiang01.github.io/blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/blog/img/avatar.svg"><link rel="canonical" href="https://yzxiang01.github.io/blog/2026/12/29/research-2026-12-29/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/blog/',
+  algolia: undefined,
+  localSearch: {"path":"/blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '每日深度研报 · Postiz 开源 AI 社媒排期工具变现分析 · 2026-12-29',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/blog/css/custom.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/blog/img/avatar.svg" onerror="this.onerror=null;this.src='/blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/blog/archives/"><div class="headline">文章</div><div class="length-num">30</div></a><a href="/blog/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/blog/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tools/markdown/"><i class="fa-fw fas fa-tools"></i><span> Markdown工具</span></a></div><div class="menus_item"><a class="site-page" href="/blog/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/blog/img/covers/research-2026-12-29.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/blog/"><span class="site-name">Simon Yang 的博客</span></a><a class="nav-page-title" href="/blog/"><span class="site-name">每日深度研报 · Postiz 开源 AI 社媒排期工具变现分析 · 2026-12-29</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tools/markdown/"><i class="fa-fw fas fa-tools"></i><span> Markdown工具</span></a></div><div class="menus_item"><a class="site-page" href="/blog/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">每日深度研报 · Postiz 开源 AI 社媒排期工具变现分析 · 2026-12-29</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-29T02:47:00.000Z" title="发表于 2026-12-29 10:47:00">2026-12-29</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-30T07:25:15.611Z" title="更新于 2026-12-30 15:25:15">2026-12-30</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/blog/categories/%E6%AF%8F%E6%97%A5%E6%B7%B1%E5%BA%A6%E7%A0%94%E6%8A%A5/">每日深度研报</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>本期选题来自 <a href="https://yzxiang01.github.io/blog/2026/12/29/briefing-2026-12-29/">2026-12-29 每日简报</a>最高分项目（8.8 分）：开源 AI 社媒排期工具 Postiz。以下数字均标注来源与可信度，截至 2026-12-29 核对。</p>
+<h2 id="一句话结论"><a href="#一句话结论" class="headerlink" title="一句话结论"></a>一句话结论</h2><p>Postiz 用 AGPL 开源代码换取 GitHub 分发与开发者信任，再用「渠道数阶梯定价 + 全档位 MCP&#x2F;CLI&#x2F;API」把使用量转成订阅收入；它的增长已被多时点 Stripe 验证快照交叉印证，但真正的护城河不在模型或代码，而在 30+ 平台的开发者应用审核与封号风控——这既是它收钱的理由，也是复刻者最容易低估的成本。</p>
+<hr>
+<h2 id="市场规模"><a href="#市场规模" class="headerlink" title="市场规模"></a>市场规模</h2><p>社媒管理赛道的公开测算分歧极大，必须先说清楚口径问题。The Business Research Company 估计 2025 年全球社媒管理市场为 $34.42B、2026 年为 $43.06B；TrendX Insights 则估计 2025 年仅为 $18.45B。两者相差近一倍，且都包含服务收入而非纯软件订阅，因此只能当作量级参考，不能直接当作软件 TAM，更不能当作某个独立产品的可达市场。</p>
+<p>对 Postiz 这类工具而言，更贴近现实的可服务市场是「愿意为跨平台排期付费的中小团队与个人创作者」这一细分。该细分没有可靠的公开测算，任何具体数字都属推断。可以确定的是：传统竞品 Buffer、Hootsuite 长期占据这一需求，说明付费意愿真实存在；而 Postiz 以 $29&#x2F;月起的价格带切入，属于该赛道的中低端定价（推断：这是它能在一年内从约 $14K MRR 增长到数十万美元量级的价格基础之一）。</p>
+<hr>
+<h2 id="竞品格局：Postiz-与同类社媒排期工具对比"><a href="#竞品格局：Postiz-与同类社媒排期工具对比" class="headerlink" title="竞品格局：Postiz 与同类社媒排期工具对比"></a>竞品格局：Postiz 与同类社媒排期工具对比</h2><p>同为 TrustMRR 验证口径的三家样本，构成了一组清晰的对照：</p>
+<table>
+<thead>
+<tr>
+<th>产品</th>
+<th>2026-12 时点 MRR</th>
+<th>开源属性</th>
+<th>定价起点</th>
+<th>定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Postiz</td>
+<td>$574,333（12-24 快照）</td>
+<td>AGPL-3.0 开源，可自托管</td>
+<td>$29&#x2F;月</td>
+<td>开源排期 + 托管云</td>
+</tr>
+<tr>
+<td>Post Bridge</td>
+<td>$50,833（12-14）</td>
+<td>闭源，仅托管</td>
+<td>$39&#x2F;月</td>
+<td>闭源托管排期</td>
+</tr>
+<tr>
+<td>PlugKit</td>
+<td>$25,044（12-24，Whop 验证）</td>
+<td>闭源</td>
+<td>$49&#x2F;月</td>
+<td>社媒 MCP 入口</td>
+</tr>
+</tbody></table>
+<p>三点观察（均为推断）：</p>
+<p>第一，<strong>开源与闭源在价格带上没有明显优势差</strong>。Postiz 的 $29 起价低于 Post Bridge 的 $39 和 PlugKit 的 $49，但差距不足以单独解释近十倍的 MRR 落差。更合理的解释是分发效率：GitHub 44,680 stars 是持续、免费、可被搜索到的获客渠道，而闭源产品只能靠投放与内容。</p>
+<p>第二，<strong>「Agent 入口」正在成为独立卖点</strong>。PlugKit 主打社媒 MCP，Postiz 则把 MCP Server、CLI、公开 API、Webhooks 放进所有档位——这意味着两家都判断「AI Agent 直接发帖」是新的需求入口。Postiz 的做法是把入口能力做成标配而非加价项，用渠道数而非功能数来分层（推断：这降低了用户理解成本，也避免了功能阉割带来的口碑损耗）。</p>
+<p>第三，<strong>传统竞品 Buffer、Hootsuite 的存在说明赛道成熟</strong>，但也说明新进入者必须靠差异化（开源、自托管、Agent 接口）而非功能堆叠取胜。</p>
+<hr>
+<h2 id="变现证据与可信度"><a href="#变现证据与可信度" class="headerlink" title="变现证据与可信度"></a>变现证据与可信度</h2><p>这是本文最需要严谨的部分。逐条列出：</p>
+<p><strong>支付验证（最高档）</strong></p>
+<ul>
+<li>2026-12-24 快照：MRR $574,333、活跃订阅 16,766、近 30 天收入 $622,971、累计收入 $2,681,907。来源：shippedandpaid.dev 对比页，Stripe 验证、经 TrustMRR 读取。可信度高，但需注意：这是该 Stripe 账户口径，<strong>MRR 是毛收入而非利润</strong>，且只覆盖 Stripe 渠道，不含其他支付方式或未走 Stripe 的收入。</li>
+<li>2026-12-14 快照：MRR $546,983、活跃订阅 16,013。来源：shippedandpaid.dev，TrustMRR 验证。</li>
+<li>2026-11-30 快照：MRR 约 $491,273、14,464 订阅。来源：bizgut.com 汇总，TrustMRR 验证。</li>
+</ul>
+<p><strong>关于简报数字的差异</strong>：简报中的 $537,081 与 12-24 快照的 $574,333 并不矛盾，是<strong>时点不同</strong>——前者来自 2026 年 12 月某时点的 TrustMRR 读数（经 Startup Roll Call 汇总），后者是 12-24 的独立快照。三个连续快照（11-30 约 $491K → 12-14 $547K → 12-24 $574K）显示增长是连续验证的，不是单点自报，这一点比绝对值更重要。</p>
+<p><strong>增速口径</strong>：简报称一年前约 $14K、月增速约 33%。这是报道&#x2F;汇总口径，非支付验证；且「月增速 33%」若持续将意味着极陡的指数曲线，实际更可能是早期低基数阶段的读数，不宜线性外推（推断）。</p>
+<p><strong>未验证项</strong>：利润、留存率、退款率、获客成本均无公开核实数据，任何相关判断都属推断。</p>
+<hr>
+<h2 id="为什么-Postiz-能成：开源获客与托管收费"><a href="#为什么-Postiz-能成：开源获客与托管收费" class="headerlink" title="为什么 Postiz 能成：开源获客与托管收费"></a>为什么 Postiz 能成：开源获客与托管收费</h2><p><strong>其一，开源获客的边际成本极低。</strong> AGPL-3.0 代码 + Docker 自托管免费，让 Postiz 出现在 GitHub 搜索、技术社区讨论和自部署教程中。44,680 stars 不是营销预算买来的，而是产品即内容。对独立开发者而言，这是唯一不依赖投放的分发路径。</p>
+<p><strong>其二，托管收费卖的是「便利性」而非「功能」。</strong> 自托管需要自备 PostgreSQL、Redis、Temporal，还要逐个申请各平台开发者应用审核——这套运维与合规负担，正是 $29&#x2F;月起订阅的定价理由。开源版和云版功能同源，付费买的是省事（推断：这比功能阉割型 freemium 更容易维持口碑）。</p>
+<p><strong>其三，Agent 入口打开了新场景。</strong> 所有档位含 MCP Server、CLI、公开 API、Webhooks，意味着 AI Agent 可以直接通过 Postiz 发帖。在 2026 年的语境下，这等于把产品接入了「Agent 工作流」这一增量需求，而不只是人类用户的排期工具。</p>
+<p><strong>其四，渠道数定价天然扩张。</strong> Standard 5 渠道 $29、Team 10 渠道 $39、Pro 30 渠道 $49、Ultimate 100 渠道 $99，年付约八折、7 天试用、托管版无永久免费档。渠道数是最直观的用量指标，用户增长即自然升级（推断：16,766 活跃订阅对应 $574K MRR，隐含 ARPU 约 $34，落在 $29–$39 档之间，说明多数用户集中在低档位，升级空间仍在）。</p>
+<hr>
+<h2 id="独立开发者如何复刻：成本与步骤"><a href="#独立开发者如何复刻：成本与步骤" class="headerlink" title="独立开发者如何复刻：成本与步骤"></a>独立开发者如何复刻：成本与步骤</h2><p>对普通独立开发者，可复制的路径是：</p>
+<p><strong>第一步，选一个高频运营动作做窄。</strong> 不要做「全平台排期」，而是选一个具体动作（例如「跨平台内容改写后定时发布」或「评论区统一回复」），把它做到可用。窄场景的好处是平台审核范围小、风控面窄、MVP 周期短。</p>
+<p><strong>第二步，开源引流。</strong> 用宽松或 Copyleft 许可证公开代码，提供 Docker 一键自托管，把 GitHub 当作获客渠道。</p>
+<p><strong>第三步，云托管收费。</strong> 自托管免费、托管订阅收费，价格锚定在「省下的运维与审核时间」上。</p>
+<p><strong>真正的门槛是平台审核与封号风控，不在模型。</strong> 每个平台都需要开发者应用审核，规则会变、额度会限、账号会被封；这套合规与风控能力是复刻者最容易被低估的成本。成本方面本文不给具体金额（无核实数据），只作定性判断：<strong>主要成本是时间与合规风险，而非算力或模型调用</strong>（推断）。</p>
+<hr>
+<h2 id="风险"><a href="#风险" class="headerlink" title="风险"></a>风险</h2><p><strong>平台 API 政策与封号</strong>：30+ 平台的审核规则、速率限制与封禁策略随时变化，任何一次政策收紧都可能直接影响产品可用性。</p>
+<p><strong>AGPL 义务</strong>：AGPL-3.0 对网络服务有源码开放要求，托管版若修改代码需注意合规边界（具体适用需法律意见，本文不作判断）。</p>
+<p><strong>巨头下场</strong>：Buffer、Hootsuite 等传统厂商若补齐开源或 Agent 入口，价格与分发优势可能被稀释（推断）。</p>
+<p><strong>增长不可持续</strong>：月增速 33% 属早期低基数读数，不能线性外推；16,766 订阅的留存与退款数据未公开。</p>
+<p><strong>AI 生成内容成本</strong>：若产品深度依赖模型生成内容，推理成本会随用量上升，压缩毛利（推断）。</p>
+<hr>
+<h2 id="动手建议"><a href="#动手建议" class="headerlink" title="动手建议"></a>动手建议</h2><p>对有后端与 MCP 打包经验的开发者而言，比较优势在<strong>后端可靠性、API 设计与 MCP 封装</strong>，而不在平台运营。</p>
+<p><strong>先做什么</strong>：选一个熟悉的窄场景，做一个 MCP 优先的小工具——例如「把 Markdown 内容按平台规则改写并定时发布到 2–3 个平台」。先用 MCP Server + CLI 形态交付，因为这是已有经验能直接复用的部分，也是 Postiz 验证过的需求入口。验证指标建议盯两个：GitHub 自然 star 增速、以及从自托管到托管的转化咨询量（推断：这两个指标比 MRR 更早反映产品市场匹配）。</p>
+<p><strong>不要做什么</strong>：不要正面复制 30+ 平台排期。平台审核与封号风控是 Postiz 用一年时间积累的门槛，正面硬拼会把时间耗在合规而非产品上。也不要在早期做渠道数阶梯定价——先用单一价格验证付费意愿。</p>
+<p><strong>可借力的点</strong>：后端经验对「高并发下的任务调度与重试」的直觉，恰好对应排期工具的 Temporal 类工作流需求；MCP 打包经验则能低成本接入 Agent 生态。</p>
+<hr>
+<h2 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://startuprollcall.com/top-indie-startups">https://startuprollcall.com/top-indie-startups</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/gitroomhq/postiz-app">https://github.com/gitroomhq/postiz-app</a></li>
+<li><a target="_blank" rel="noopener" href="https://shippedandpaid.dev/compare/plugkit-vs-postiz">https://shippedandpaid.dev/compare/plugkit-vs-postiz</a></li>
+<li><a target="_blank" rel="noopener" href="https://shippedandpaid.dev/compare/postiz-vs-post-bridge">https://shippedandpaid.dev/compare/postiz-vs-post-bridge</a></li>
+</ul>
+<p><em>Simon Yang</em></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://yzxiang01.github.io/blog">Simon Yang</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://yzxiang01.github.io/blog/2026/12/29/research-2026-12-29/">https://yzxiang01.github.io/blog/2026/12/29/research-2026-12-29/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://yzxiang01.github.io/blog" target="_blank">Simon Yang 的博客</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/blog/tags/AI%E5%8F%98%E7%8E%B0/">AI变现</a><a class="post-meta__tags" href="/blog/tags/%E6%B7%B1%E5%BA%A6%E7%A0%94%E6%8A%A5/">深度研报</a><a class="post-meta__tags" href="/blog/tags/%E5%BC%80%E6%BA%90/">开源</a></div><div class="post-share"><div class="social-share" data-image="/blog/img/covers/research-2026-12-29.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/blog/2026/12/29/freebies-2026-12-29-afternoon/" title="每日免费福利 Top 10 · 2026-12-29 下午版：蚂蚁数科 DTMaaS、AOMEI 圣诞嘉年华与 E2B 云沙箱"><img class="cover" src="/blog/img/covers/freebies-2026-12-29-afternoon.jpg" onerror="onerror=null;src='/blog/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">每日免费福利 Top 10 · 2026-12-29 下午版：蚂蚁数科 DTMaaS、AOMEI 圣诞嘉年华与 E2B 云沙箱</div></div><div class="info-2"><div class="info-item-1">本期概览：共 8 条（只收今天早上版之后新核实到的，不重复早上版）；最紧急一条是蚂蚁数科 DTMaaS 邀请奖励，12 月 31 日截止；核实来源：官方页实测 5 条、聚合站线索待核实 3 条。所有时间均为北京时间，活动以官方页面当日显示为准。 【1】🔥 蚂蚁数科 DTMaaS：新客 1000 Credits + 邀请再得 2000，12 月 31 日截止 ⚠️ 聚合站线索待核实 · 核实于 2026-12-29（多家 12 月 29 日更新口径一致，控制台需登录，未实测登录态；以控制台显示为准）   条件标签：免绑卡 · 新用户 · 支付宝&#x2F;手机号登录 · 邀请须注册后 24 小时内绑定 额度&#x2F;有效期类型：一次性额度；邀请奖励到账起 30 天有效，新客免费版未标注过期日期 宣传 vs 实际差距：宣传「3000」是新客 1000 + 邀请 2000 两笔叠加；没有邀请关系只能领 1000，别按 3000 算。 福利内容：Token Plan for Agent 免费版 1000 Credits（¥0）；通过邀请链接注册或 24 小时内补录推荐码，双方各得 2...</div></div></div></a><a class="pagination-related" href="/blog/2026/12/29/freebies-2026-12-29/" title="每日免费福利 Top 10 · 2026-12-29：WinXDVD 软件授权、Epic 游戏限免与年底截止 AI 额度盘点"><img class="cover" src="/blog/img/covers/freebies-2026-12-29.jpg" onerror="onerror=null;src='/blog/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">每日免费福利 Top 10 · 2026-12-29：WinXDVD 软件授权、Epic 游戏限免与年底截止 AI 额度盘点</div></div><div class="info-2"><div class="info-item-1">本期概览：共 10 条；最紧急一条是 WinXDVD 圣诞第二轮软件授权，今天（12 月 29 日）15:59 北京时间截止；核实来源：官方页实测 6 条、聚合站线索待核实 4 条。年底截止扎堆，12 月 31 日有一批额度关窗，今天先领最急的两条，再排 31 日那批。所有时间均为北京时间，活动以官方页面当日显示为准。 【1】🔥 WinXDVD 圣诞第二轮今天 15:59 截止：11 款 Windows 软件免费授权，多为终身版 ✅ 官方页实测 · 核实于 2026-12-29（官方活动页实测第二轮 Live Now、截止 12 月 28 日 23:59 PST；今日剩余份数页面显示 999 份）   条件标签：免绑卡 · 填邮箱解锁 · Windows 软件 · 必须在活动期内注册 额度&#x2F;有效期类型：一次性授权，多为终身版（无免费更新、活动后不支持重装）；个别为 1 年版 宣传 vs 实际差距：宣传「22 款共 $1,029」是两轮合计，第一轮已过期；今天能领的只有第二轮 11 款，别按 22 款算价值。 福利内容：主打 WinX DVD Copy Pro（终身版，...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/blog/2027/01/01/research-2027-01-01/" title="每日深度研报 · Kolbo.AI · 2027-01-01"><img class="cover" src="/blog/img/covers/research-2027-01-01.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-01</div><div class="info-item-2">每日深度研报 · Kolbo.AI · 2027-01-01</div></div><div class="info-2"><div class="info-item-1">本期选题来自 2027-01-01 每日简报：最高分 CreativeClaw（9.4）已于 2026-12-30 做过深度研报，因此本期选次高分且未做过的 Kolbo.AI（9.1）。初稿由免费 API 生成，以下数字经逐条核对原始来源，收入均标注来源与可信度，截至 2027-01-01 核对；收入不等于利润。  说明：本文所有数字来自给定已核实事实，未公开的信息一律标注。收入为支付流水口径，不等于利润。  一句话结论Kolbo.AI 的核心不是”模型多”，而是把订阅疲劳压缩成一个积分池，并用支付验证过的流水证明了付费意愿；但对独立开发者来说，正面复刻一个全模型工作台并不划算，真正可迁移的是”垂直工作流 + 统一计费”这套做法。 市场规模：没有可靠细分测算，但可以看量级先说清楚：目前没有可引用的 Kolbo.AI 所在细分市场（AI 内容生成工作台&#x2F;聚合订阅）的可靠 TAM 测算，任何”百亿市场”的说法都不该采信。能用的只有两类硬证据。 第一类是支付验证的收入。TrustMRR 页面（Stripe 支付方验证，2026-12-31 更新）显示：近 30 天 $111,...</div></div></div></a><a class="pagination-related" href="/blog/2027/01/02/research-2027-01-02/" title="每日深度研报 · The Anti Job Board · 2027-01-02"><img class="cover" src="/blog/img/covers/research-2027-01-02.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-02</div><div class="info-item-2">每日深度研报 · The Anti Job Board · 2027-01-02</div></div><div class="info-2"><div class="info-item-1">本期选题来自 2027-01-02 每日简报最高分项目 The Anti Job Board（9.2）。初稿由免费 API 生成，以下数字经逐条核对原始来源，收入均标注来源、截至时间与可信度；收入不等于利润，抓取、邮箱验证与模型调用成本未扣除的会特别说明。  一句话结论：The Anti Job Board 不帮求职者更快填申请表，而是跳过表格——每天把匹配岗位、具名招聘负责人和一封可直接发送的「作品证明」邮件草稿送到用户面前，用户从自己的 Gmail 发出。上线约两个月，支付方验证的 MRR 已达 $34,069（TrustMRR，Stripe 同步，2026-12-31）。它验证的不是「AI 求职」这个大概念，而是一个更窄的组合：免费样本先证明机制，付费卖每日清单加草稿。  市场规模没有可靠公开数据能给出这个细分市场的 TAM（总可寻址市场），本文不编造。能侧面说明需求强度的，是已核实的运营与付费数字：  岗位供给：站点自称自动读取 17,000+ 家公司、178,000+ 个在招岗位（截至 2026-12-31，站点自报口径，未经第三方审计）。 查询量：62,000+ 次查...</div></div></div></a><a class="pagination-related" href="/blog/2026/12/31/research-2026-12-31/" title="每日深度研报 · Stencil AI · 2026-12-31"><img class="cover" src="/blog/img/covers/research-2026-12-31.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-31</div><div class="info-item-2">每日深度研报 · Stencil AI · 2026-12-31</div></div><div class="info-2"><div class="info-item-1">本期选题来自 2026-12-31 每日简报：最高分 Postiz（9.2）已于 2026-12-29 做过深度研报，因此本期选次高分且未做过的 Stencil AI（8.7）。初稿由免费 API 生成，以下数字经逐条核对原始来源，收入均标注来源与可信度，截至 2026-12-31 核对；收入不等于利润。 一句话结论Stencil AI 以自报的一人团队在 2026 年做到 $582,524 支付验证收入（The AI Receipts 汇总 TrustMRR，RevenueCat+Polar 支付数据，可信度高），核心不是模型多强，而是把 AI 输出做成了纹身师能直接打印转印的行业标准格式，并按工作工具而非消费级应用定价（单订阅约 $28&#x2F;月，该站计算）；但 7 月后月收入进入平台期（支付验证），说明单一垂直行业的天花板来得很快——复刻的正确姿势是迁移到相邻「图必须能直接干活」的垂直行业，而不是正面克隆纹身模板。 市场规模：先厘清口径，别把整个纹身市场当成可达市场先泼冷水。商业研究机构对全球纹身市场的估算口径不一：Fortune Business Insights 估...</div></div></div></a><a class="pagination-related" href="/blog/2026/12/30/research-2026-12-30/" title="每日深度研报 · CreativeClaw · 2026-12-30"><img class="cover" src="/blog/img/covers/research-2026-12-30.svg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-30</div><div class="info-item-2">每日深度研报 · CreativeClaw · 2026-12-30</div></div><div class="info-2"><div class="info-item-1">本期选题来自 2026-12-30 每日简报最高分项目（9.0 分）：MCP 媒体连接器 CreativeClaw。初稿由免费 API 生成，以下数字经逐条核对原始来源，收入均标注来源与可信度，截至 2026-12-30 核对。 一句话结论CreativeClaw 证明的不是「MCP 必然赚钱」，而是两件更具体的事：用量呈爆发式的 AI 产品，用不过期积分预付费能收到订阅制收不到的现金；把产品放进用户已经在用的 AI 助手目录里，分发可以不靠粉丝。但它 12 月的陡增也说明这种收入能涨多快、就可能跌多快，且利润至今无人能证实。  市场规模先说清口径：目前没有可靠的公开测算能给出「MCP 媒体连接器」这一细分的可达市场（TAM），任何具体数字都属编造，本文不给。 能用来判断量级的，是已验证的现金流本身。CreativeClaw 单个产品近 30 天收入 $531,603（截至 2026-12-29，The AI Receipts 汇总 TrustMRR 的 Polar + Dodo Payments 数据，支付验证），说明「在对话里生成图片&#x2F;视频&#x2F;音频并按量付费...</div></div></div></a><a class="pagination-related" href="/blog/2027/01/02/briefing-2027-01-02/" title="AI 变现情报简报 · 2027-01-02"><img class="cover" src="/blog/img/covers/briefing-2027-01-02.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-02</div><div class="info-item-2">AI 变现情报简报 · 2027-01-02</div></div><div class="info-2"><div class="info-item-1"> 本期 20 条：有真实变现证据的 AI 项目 5 条、普通人低成本可复刻的生意 4 条、海外新玩法 4 条、可直接使用的开源工具 4 条、爆款内容选题 3 条。评分权重：变现证据强度 35% + 可复刻性&#x2F;低成本 30% + 新鲜度 20% + 内容爆款潜力 15%。收入数字均标注来源、截至时间与可信度；收入不等于利润，模型调用、广告、平台抽成与税费未扣除的会特别说明。本期一条主线很清楚：免费小工具先建立信任，付费卖的是「做完的交付物」，不是工具本身。  1. 有真实变现证据的 AI 项目⭐9.2 The Anti Job Board：不填申请表，直接给招聘负责人发邮件，两个月 $34,069 MRR 发生了什么：英国独立开发者 Aditya Bansal 2026 年 11 月上线 The Anti Job Board。它不帮求职者把申请表填得更快，而是跳过表格：贴上 LinkedIn、写清岗位&#x2F;地点&#x2F;薪资底线&#x2F;语气，每天早上从创业公司自己的 Greenhouse、Ashby、Lever、Workable、Recruitee 页面和 Y...</div></div></div></a><a class="pagination-related" href="/blog/2026/12/31/briefing-2026-12-31/" title="AI 变现情报简报 · 2026-12-31"><img class="cover" src="/blog/img/covers/briefing-2026-12-31.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-31</div><div class="info-item-2">AI 变现情报简报 · 2026-12-31</div></div><div class="info-2"><div class="info-item-1"> 本期 20 条：真实变现 6 · 低成本复刻 3 · 海外新玩法 4 · 开源工具 4 · 爆款选题 3。评分按变现证据 35% + 可复刻性 30% + 新鲜度 20% + 爆款潜力 15%。收入数字均标注来源与可信度，截至 2026-12-31 上午核对；收入不等于利润。  1. 有真实变现证据的 AI 项目⭐9.2 Postiz：开源社交排程做到 $586,222 MRR、17,076 个订阅发生了什么：Postiz 是 AI 社交媒体排程工具，2024 年 7 月以 AGPL-3.0 开源上线。截至 2026-12-30 的 TrustMRR 同步数据：MRR $586,222（30 天 +19.0%），活跃订阅 17,076 个，近 30 天收入 $628,839，累计 $2,820,131（Stripe 验证，经 ToolBistro 2026-12-30 转述）。 钱是怎么赚的：开源自托管免费引流，云版订阅收费。用户为多平台排程、AI 生成内容付月费，GitHub 影响力转化为云版客户。 怎么复刻：选一个高频运营动作做开源版获客、云版收费，如多平台发布、评论聚合、...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/blog/img/avatar.svg" onerror="this.onerror=null;this.src='/blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Simon Yang</div><div class="author-info-description">Simon Yang 的个人博客，记录 AI 工具、创作与日常思考。</div><div class="site-data"><a href="/blog/archives/"><div class="headline">文章</div><div class="length-num">30</div></a><a href="/blog/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/blog/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/yzxiang01" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E5%8F%A5%E8%AF%9D%E7%BB%93%E8%AE%BA"><span class="toc-number">1.</span> <span class="toc-text">一句话结论</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%82%E5%9C%BA%E8%A7%84%E6%A8%A1"><span class="toc-number">2.</span> <span class="toc-text">市场规模</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AB%9E%E5%93%81%E6%A0%BC%E5%B1%80%EF%BC%9APostiz-%E4%B8%8E%E5%90%8C%E7%B1%BB%E7%A4%BE%E5%AA%92%E6%8E%92%E6%9C%9F%E5%B7%A5%E5%85%B7%E5%AF%B9%E6%AF%94"><span class="toc-number">3.</span> <span class="toc-text">竞品格局：Postiz 与同类社媒排期工具对比</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%98%E7%8E%B0%E8%AF%81%E6%8D%AE%E4%B8%8E%E5%8F%AF%E4%BF%A1%E5%BA%A6"><span class="toc-number">4.</span> <span class="toc-text">变现证据与可信度</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88-Postiz-%E8%83%BD%E6%88%90%EF%BC%9A%E5%BC%80%E6%BA%90%E8%8E%B7%E5%AE%A2%E4%B8%8E%E6%89%98%E7%AE%A1%E6%94%B6%E8%B4%B9"><span class="toc-number">5.</span> <span class="toc-text">为什么 Postiz 能成：开源获客与托管收费</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E8%80%85%E5%A6%82%E4%BD%95%E5%A4%8D%E5%88%BB%EF%BC%9A%E6%88%90%E6%9C%AC%E4%B8%8E%E6%AD%A5%E9%AA%A4"><span class="toc-number">6.</span> <span class="toc-text">独立开发者如何复刻：成本与步骤</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A3%8E%E9%99%A9"><span class="toc-number">7.</span> <span class="toc-text">风险</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8A%A8%E6%89%8B%E5%BB%BA%E8%AE%AE"><span class="toc-number">8.</span> <span class="toc-text">动手建议</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E9%93%BE%E6%8E%A5"><span class="toc-number">9.</span> <span class="toc-text">参考链接</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/oss-radar-2027-01-02/" title="开源项目雷达 Top 5 · 2027-01-02"><img src="/blog/img/covers/oss-radar-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="开源项目雷达 Top 5 · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/oss-radar-2027-01-02/" title="开源项目雷达 Top 5 · 2027-01-02">开源项目雷达 Top 5 · 2027-01-02</a><time datetime="2027-01-02T12:58:00.000Z" title="发表于 2027-01-02 20:58:00">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/freebies-2027-01-02-afternoon/" title="每日免费福利 Top 10 · 2027-01-02 下午版"><img src="/blog/img/covers/freebies-2027-01-02-afternoon.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日免费福利 Top 10 · 2027-01-02 下午版"/></a><div class="content"><a class="title" href="/blog/2027/01/02/freebies-2027-01-02-afternoon/" title="每日免费福利 Top 10 · 2027-01-02 下午版">每日免费福利 Top 10 · 2027-01-02 下午版</a><time datetime="2027-01-02T08:27:00.000Z" title="发表于 2027-01-02 16:27:00">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/research-2027-01-02/" title="每日深度研报 · The Anti Job Board · 2027-01-02"><img src="/blog/img/covers/research-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日深度研报 · The Anti Job Board · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/research-2027-01-02/" title="每日深度研报 · The Anti Job Board · 2027-01-02">每日深度研报 · The Anti Job Board · 2027-01-02</a><time datetime="2027-01-02T02:51:44.000Z" title="发表于 2027-01-02 10:51:44">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/freebies-2027-01-02/" title="每日免费福利 Top 10 · 2027-01-02"><img src="/blog/img/covers/freebies-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日免费福利 Top 10 · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/freebies-2027-01-02/" title="每日免费福利 Top 10 · 2027-01-02">每日免费福利 Top 10 · 2027-01-02</a><time datetime="2027-01-02T01:27:00.000Z" title="发表于 2027-01-02 09:27:00">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/briefing-2027-01-02/" title="AI 变现情报简报 · 2027-01-02"><img src="/blog/img/covers/briefing-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="AI 变现情报简报 · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/briefing-2027-01-02/" title="AI 变现情报简报 · 2027-01-02">AI 变现情报简报 · 2027-01-02</a><time datetime="2027-01-02T00:09:47.000Z" title="发表于 2027-01-02 08:09:47">2027-01-02</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2027 By Simon Yang</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/blog/js/utils.js?v=5.7.3"></script><script src="/blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

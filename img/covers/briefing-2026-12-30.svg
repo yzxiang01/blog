@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1e3a"/><stop offset="0.55" stop-color="#7c2d12"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<circle cx="1020" cy="110" r="180" fill="#f59e0b" opacity="0.25"/><circle cx="140" cy="540" r="220" fill="#2563eb" opacity="0.25"/>
+<text x="80" y="150" font-family="sans-serif" font-size="34" fill="#fde68a">Simon Yang 的博客 · 每日简报</text>
+<text x="80" y="280" font-family="sans-serif" font-size="72" font-weight="bold" fill="#ffffff">AI 变现情报简报</text>
+<text x="80" y="370" font-family="sans-serif" font-size="44" fill="#e5e7eb">2026-12-30</text>
+<text x="80" y="470" font-family="sans-serif" font-size="30" fill="#fde68a">MCP 连接器 30 天 $531,603 · 积分充值打败订阅</text>
+</svg>

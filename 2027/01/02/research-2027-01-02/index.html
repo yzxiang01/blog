@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>每日深度研报 · The Anti Job Board · 2027-01-02 | Simon Yang 的博客</title><meta name="author" content="Simon Yang"><meta name="copyright" content="Simon Yang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本期选题来自 2027-01-02 每日简报最高分项目 The Anti Job Board（9.2）。初稿由免费 API 生成，以下数字经逐条核对原始来源，收入均标注来源、截至时间与可信度；收入不等于利润，抓取、邮箱验证与模型调用成本未扣除的会特别说明。  一句话结论：The Anti Job Board 不帮求职者更快填申请表，而是跳过表格——每天把匹配岗位、具名招聘负责人和一封可直接发送的「">
+<meta property="og:type" content="article">
+<meta property="og:title" content="每日深度研报 · The Anti Job Board · 2027-01-02">
+<meta property="og:url" content="https://yzxiang01.github.io/blog/2027/01/02/research-2027-01-02/index.html">
+<meta property="og:site_name" content="Simon Yang 的博客">
+<meta property="og:description" content="本期选题来自 2027-01-02 每日简报最高分项目 The Anti Job Board（9.2）。初稿由免费 API 生成，以下数字经逐条核对原始来源，收入均标注来源、截至时间与可信度；收入不等于利润，抓取、邮箱验证与模型调用成本未扣除的会特别说明。  一句话结论：The Anti Job Board 不帮求职者更快填申请表，而是跳过表格——每天把匹配岗位、具名招聘负责人和一封可直接发送的「">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://yzxiang01.github.io/blog/img/covers/research-2027-01-02.jpg">
+<meta property="article:published_time" content="2027-01-02T02:51:44.000Z">
+<meta property="article:modified_time" content="2027-01-02T02:53:09.263Z">
+<meta property="article:author" content="Simon Yang">
+<meta property="article:tag" content="AI变现">
+<meta property="article:tag" content="求职工具">
+<meta property="article:tag" content="深度研报">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://yzxiang01.github.io/blog/img/covers/research-2027-01-02.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "每日深度研报 · The Anti Job Board · 2027-01-02",
+  "url": "https://yzxiang01.github.io/blog/2027/01/02/research-2027-01-02/",
+  "image": "https://yzxiang01.github.io/blog/img/covers/research-2027-01-02.jpg",
+  "datePublished": "2027-01-02T02:51:44.000Z",
+  "dateModified": "2027-01-02T02:53:09.263Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Simon Yang",
+      "url": "https://yzxiang01.github.io/blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/blog/img/avatar.svg"><link rel="canonical" href="https://yzxiang01.github.io/blog/2027/01/02/research-2027-01-02/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/blog/',
+  algolia: undefined,
+  localSearch: {"path":"/blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '每日深度研报 · The Anti Job Board · 2027-01-02',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/blog/css/custom.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/blog/img/avatar.svg" onerror="this.onerror=null;this.src='/blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/blog/archives/"><div class="headline">文章</div><div class="length-num">30</div></a><a href="/blog/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/blog/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tools/markdown/"><i class="fa-fw fas fa-tools"></i><span> Markdown工具</span></a></div><div class="menus_item"><a class="site-page" href="/blog/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/blog/img/covers/research-2027-01-02.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/blog/"><span class="site-name">Simon Yang 的博客</span></a><a class="nav-page-title" href="/blog/"><span class="site-name">每日深度研报 · The Anti Job Board · 2027-01-02</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tools/markdown/"><i class="fa-fw fas fa-tools"></i><span> Markdown工具</span></a></div><div class="menus_item"><a class="site-page" href="/blog/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">每日深度研报 · The Anti Job Board · 2027-01-02</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2027-01-02T02:51:44.000Z" title="发表于 2027-01-02 10:51:44">2027-01-02</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2027-01-02T02:53:09.263Z" title="更新于 2027-01-02 10:53:09">2027-01-02</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/blog/categories/%E6%AF%8F%E6%97%A5%E6%B7%B1%E5%BA%A6%E7%A0%94%E6%8A%A5/">每日深度研报</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>本期选题来自 2027-01-02 每日简报最高分项目 The Anti Job Board（9.2）。初稿由免费 API 生成，以下数字经逐条核对原始来源，收入均标注来源、截至时间与可信度；收入不等于利润，抓取、邮箱验证与模型调用成本未扣除的会特别说明。</p>
+<blockquote>
+<p><strong>一句话结论</strong>：The Anti Job Board 不帮求职者更快填申请表，而是跳过表格——每天把匹配岗位、具名招聘负责人和一封可直接发送的「作品证明」邮件草稿送到用户面前，用户从自己的 Gmail 发出。上线约两个月，支付方验证的 MRR 已达 $34,069（TrustMRR，Stripe 同步，2026-12-31）。它验证的不是「AI 求职」这个大概念，而是一个更窄的组合：免费样本先证明机制，付费卖每日清单加草稿。</p>
+</blockquote>
+<h2 id="市场规模"><a href="#市场规模" class="headerlink" title="市场规模"></a>市场规模</h2><p>没有可靠公开数据能给出这个细分市场的 TAM（总可寻址市场），本文不编造。能侧面说明需求强度的，是已核实的运营与付费数字：</p>
+<ul>
+<li><strong>岗位供给</strong>：站点自称自动读取 17,000+ 家公司、178,000+ 个在招岗位（截至 2026-12-31，站点自报口径，未经第三方审计）。</li>
+<li><strong>查询量</strong>：62,000+ 次查询中，具名匹配率 61%、邮箱确认率 54%（站点自报口径）。</li>
+<li><strong>付费规模</strong>：1,022 个活跃订阅、MRR $34,069（TrustMRR，Stripe 验证，2026-12-31 18:53 同步，可信度：支付方验证）。</li>
+<li><strong>定价</strong>：付费只有一档 The List，$33.99&#x2F;月（100 封邮件）或 $69.99&#x2F;季（300 封），2026-12-11 起。</li>
+</ul>
+<p>创始人 Aditya Bansal（英国）2026 年 11 月上线该产品，TrustMRR 记为一人团队、自筹资金。也就是说，从上线到千级付费订阅只用了约两个月——需求强度不需要 TAM 数字来证明，订阅曲线本身就是证据；但要注意，这同样可能包含上线初期的尝鲜订阅，留存数据未公开。</p>
+<h2 id="产品机制拆解"><a href="#产品机制拆解" class="headerlink" title="产品机制拆解"></a>产品机制拆解</h2><h3 id="免费层：先证明机制，再谈收费"><a href="#免费层：先证明机制，再谈收费" class="headerlink" title="免费层：先证明机制，再谈收费"></a>免费层：先证明机制，再谈收费</h3><p>免费入口异常慷慨，且都不用绑卡：30 秒 LinkedIn 匹配、免费冷邮件生成器、简历检查器。这一层的目的不是获客噱头，而是让用户在付费前亲眼看到核心机制——「原来真的能找到具名负责人，并生成一封像样的邮件」。免费层给的是<strong>看见结果</strong>，不是无限次<strong>运行结果</strong>。</p>
+<h3 id="付费层：卖每日清单，不卖工具"><a href="#付费层：卖每日清单，不卖工具" class="headerlink" title="付费层：卖每日清单，不卖工具"></a>付费层：卖每日清单，不卖工具</h3><p>付费流程是：用户贴上 LinkedIn，写清岗位、地点、薪资底线和语气；系统每天早上从创业公司自己的 Greenhouse、Ashby、Lever、Workable、Recruitee 页面以及 YC、Wellfound 拉取匹配岗位，找出具名招聘负责人并核查工作邮箱，再起草一封短的「作品证明」邮件。公开技术报道指认其工具栈为 Apify（读 LinkedIn）、Hunter.io + Serper（找招聘负责人）、Claude（起草邮件）。</p>
+<p>两个设计细节值得注意：</p>
+<ol>
+<li><strong>邮件由用户从自己的 Gmail 发出</strong>，平台只交付草稿。发送权在用户手里，既降低了平台的合规与送达风险，也让邮件看起来是真人写的。</li>
+<li><strong>每日触发点现成</strong>：求职者本来就每天早上刷岗位，产品把「刷岗位」换成「审清单」，不需要教育新习惯。</li>
+</ol>
+<h2 id="竞品与差异化"><a href="#竞品与差异化" class="headerlink" title="竞品与差异化"></a>竞品与差异化</h2><p>按品类看（不引用未经核实的具体竞品收入）：</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>典型做法</th>
+<th>与 The Anti Job Board 的差别</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>传统招聘平台</td>
+<td>展示岗位，用户逐个填申请表投递</td>
+<td>仍在表格里竞争；不提供具名负责人直达</td>
+</tr>
+<tr>
+<td>自动投递工具</td>
+<td>帮用户把申请表填得更快、投得更多</td>
+<td>优化的是表格环节，而不是跳过表格</td>
+</tr>
+<tr>
+<td>冷邮件&#x2F;邮箱查找工具</td>
+<td>提供邮箱查找或批量发送能力</td>
+<td>缺少岗位自动匹配与每日清单，用户要自己组装流水线</td>
+</tr>
+<tr>
+<td><strong>The Anti Job Board</strong></td>
+<td><strong>跳过表单：岗位匹配 + 具名负责人 + 邮件草稿，每日交付</strong></td>
+<td><strong>卖的是做完的清单，发送权留给用户</strong></td>
+</tr>
+</tbody></table>
+<p>需要注意，Greenhouse、Ashby 等在这里是<strong>数据源</strong>，不是竞品——产品站在招聘系统公开页面的肩膀上做聚合与匹配。差异化不在模型，而在流水线组装和免费样本的设计。</p>
+<h2 id="变现证据与可信度"><a href="#变现证据与可信度" class="headerlink" title="变现证据与可信度"></a>变现证据与可信度</h2><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>来源与截至时间</th>
+<th>可信度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>活跃订阅</td>
+<td>1,022 个</td>
+<td>TrustMRR（Stripe），2026-12-31 18:53 同步</td>
+<td>支付方验证</td>
+</tr>
+<tr>
+<td>MRR</td>
+<td>$34,069</td>
+<td>TrustMRR（Stripe），2026-12-31 18:53 同步</td>
+<td>支付方验证</td>
+</tr>
+<tr>
+<td>累计收款</td>
+<td>$33,496</td>
+<td>TrustMRR（Stripe），2026-12-31 同步</td>
+<td>支付方验证</td>
+</tr>
+<tr>
+<td>近 30 天收入</td>
+<td>$20,536（+70%）</td>
+<td>TrustMRR（Stripe），2026-12-30 同步</td>
+<td>支付方验证</td>
+</tr>
+<tr>
+<td>MRR 30 天增速</td>
+<td>+131.2%</td>
+<td>TrustMRR（Stripe），2026-12-30 同步</td>
+<td>支付方验证</td>
+</tr>
+<tr>
+<td>挂牌出售价</td>
+<td>$600,000（2026-12-29 挂牌，有一个报价）</td>
+<td>TrustMRR 挂牌记录</td>
+<td>公开挂牌价，不是成交价</td>
+</tr>
+<tr>
+<td>流失率</td>
+<td>未公开</td>
+<td>—</td>
+<td>无可靠公开数据</td>
+</tr>
+<tr>
+<td>具名匹配率 &#x2F; 邮箱确认率</td>
+<td>61% &#x2F; 54%（62,000+ 次查询）</td>
+<td>站点自报，截至 2026-12-31</td>
+<td>自报口径，未经第三方审计</td>
+</tr>
+<tr>
+<td>岗位&#x2F;公司覆盖</td>
+<td>178,000+ 岗位、17,000+ 家公司</td>
+<td>站点自报，截至 2026-12-31</td>
+<td>自报口径</td>
+</tr>
+</tbody></table>
+<p>三条诚实的提醒：</p>
+<ol>
+<li><strong>MRR 高于累计收款</strong>（$34,069 对 $33,496），说明订阅大多是最近才发生的，现金还没跟上。MRR 是「按当前订阅推算的月收入」，不是已经收到的钱。</li>
+<li><strong>流失率未公开</strong>，而这类产品有天然高流失：用户找到工作就退订。千级订阅能维持多久，取决于新用户补充速度，现有数据回答不了。</li>
+<li><strong>挂牌价 $600,000 不是成交价</strong>，只能说明创始人对估值的期望，不能当作市场定价证据。</li>
+</ol>
+<h2 id="复刻成本与步骤"><a href="#复刻成本与步骤" class="headerlink" title="复刻成本与步骤"></a>复刻成本与步骤</h2><p>复刻的关键不是做一个全行业求职平台，而是<strong>只做一个工种</strong>的招聘负责人直达：护士、教师、电工，或任何「招聘负责人可具名、岗位公开挂出」的人群。免费给 3 个具名负责人样本，付费 $19–$29&#x2F;月给每日清单加草稿（简报建议价，低于原产品的 $33.99&#x2F;月，先验证付费意愿）。</p>
+<p>成本口径先说清：原产品启动成本未披露；抓取与邮箱验证 API 栈的外界估算约 $100–$200&#x2F;月（估算，未含人工与模型调用的完整账单）。</p>
+<table>
+<thead>
+<tr>
+<th>周次</th>
+<th>做什么</th>
+<th>验证标准</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 1 周</td>
+<td>选一个工种；列出该工种岗位的公开来源，逐个确认来源条款与 robots 规则；访谈 5–10 个该工种求职者，问他们现在怎么找负责人</td>
+<td>能说清数据来源合法路径；访谈里有人主动问「什么时候能用」</td>
+</tr>
+<tr>
+<td>第 2 周</td>
+<td>抓取流水线：拉岗位、去重、按地点&#x2F;薪资过滤；接入邮箱查找与验证 API</td>
+<td>稳定产出每日岗位清单；抽样核对邮箱确认率，记录真实数字</td>
+</tr>
+<tr>
+<td>第 3 周</td>
+<td>免费样本页：输入条件，免费返回 3 个具名负责人加一封邮件草稿，不用绑卡</td>
+<td>陌生人愿意留下邮箱看完整清单</td>
+</tr>
+<tr>
+<td>第 4 周</td>
+<td>付费层：订阅收费、每日清单加草稿交付、配额控制；邮件仍由用户自己发送</td>
+<td>出现第一个付费陌生人；没有，就回到第 1 周换工种或换问题</td>
+</tr>
+</tbody></table>
+<p>不要一开始就做全行业、多语言、自动发送。自动发送看起来省事，实际上把送达率、封号和合规风险全揽到自己身上；原产品把发送权留给用户，是有意的设计，不是功能缺失。</p>
+<h2 id="风险"><a href="#风险" class="headerlink" title="风险"></a>风险</h2><ol>
+<li><strong>数据合规</strong>：抓取招聘平台与公司招聘页必须先确认来源条款；违规可能被封 IP、被要求下架，甚至承担法律责任。先确认条款，再写爬虫。</li>
+<li><strong>邮箱质量</strong>：站点自报邮箱确认率 54%（自报口径），意味着近半数查询拿不到确认邮箱。邮箱错了，邮件退回或进垃圾箱，用户体验直接崩塌——数据质量要天天盯，这是这类产品的真正运营成本。</li>
+<li><strong>天然流失</strong>：用户找到工作就退订，成功本身制造流失。收入模型必须靠持续获客补充，不能指望订阅自然复利。</li>
+<li><strong>平台反制</strong>：数据源一旦加强反爬或收紧条款，流水线可能整夜失效；单一数据源依赖是结构性风险。</li>
+<li><strong>冷邮件法规</strong>：未经同意的商业邮件在美国 CAN-SPAM、欧盟 GDPR 等框架下有明确要求（发送者身份、退订方式等）。让用户从自己邮箱发送降低了平台风险，但产品文案与模板仍应引导合规用法，不承诺「绕过筛选」之类的灰色效果。</li>
+<li><strong>可复制性</strong>：工具栈公开、机制透明，壁垒不在技术，而在某个工种的数据质量、口碑和持续运营。</li>
+</ol>
+<h2 id="给有后端开发经验的独立开发者的动手建议"><a href="#给有后端开发经验的独立开发者的动手建议" class="headerlink" title="给有后端开发经验的独立开发者的动手建议"></a>给有后端开发经验的独立开发者的动手建议</h2><p>这类产品的核心工作——定时抓取、去重匹配、邮箱验证流水线、草稿生成、订阅配额——正是后端型开发者的主场，不需要前端炫技。动手顺序建议：</p>
+<ol>
+<li><strong>先选工种，再写代码</strong>（第 1 周）：选「岗位公开、负责人可具名、求职者有付费习惯」的人群；把数据来源条款确认完再动手。</li>
+<li><strong>免费样本先行</strong>（第 3 周前）：3 个具名负责人样本加一封草稿，不用绑卡。验证标准是具体数字：有没有 10 个陌生人用、有没有人回邮件问价。有人问价，再写付费层；没人用，换工种，不要靠加功能自救。</li>
+<li><strong>把数据质量当产品</strong>：每天抽查邮箱确认率和草稿质量，数字难看就先修数据。原产品敢公开 61%&#x2F;54% 两个自报数字，本身就是一种信任设计——复刻时也可以公开自己的真实匹配率。</li>
+<li><strong>定价对齐触发频率</strong>：每日清单配月订阅，$19–$29&#x2F;月起步验证；不要做终身价，抓取与验证是持续成本。</li>
+<li><strong>发送权留给用户</strong>：只交付清单和草稿，不代发。这是合规边界，也是产品定位。</li>
+</ol>
+<h2 id="来源"><a href="#来源" class="headerlink" title="来源"></a>来源</h2><ul>
+<li>原始报告：<a target="_blank" rel="noopener" href="http://opcreport.cn/opc-report-2027-01-01-0919/%EF%BC%88OPC">http://opcreport.cn/opc-report-2027-01-01-0919/（OPC</a> Report，2027-01-01；收入数字为 TrustMRR 经 Stripe 验证的同步数据，运营数字为站点自报口径，已在文中逐条标注）</li>
+</ul>
+<p>— Simon Yang</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://yzxiang01.github.io/blog">Simon Yang</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://yzxiang01.github.io/blog/2027/01/02/research-2027-01-02/">https://yzxiang01.github.io/blog/2027/01/02/research-2027-01-02/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://yzxiang01.github.io/blog" target="_blank">Simon Yang 的博客</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/blog/tags/AI%E5%8F%98%E7%8E%B0/">AI变现</a><a class="post-meta__tags" href="/blog/tags/%E6%B7%B1%E5%BA%A6%E7%A0%94%E6%8A%A5/">深度研报</a><a class="post-meta__tags" href="/blog/tags/%E6%B1%82%E8%81%8C%E5%B7%A5%E5%85%B7/">求职工具</a></div><div class="post-share"><div class="social-share" data-image="/blog/img/covers/research-2027-01-02.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/blog/2027/01/02/freebies-2027-01-02-afternoon/" title="每日免费福利 Top 10 · 2027-01-02 下午版"><img class="cover" src="/blog/img/covers/freebies-2027-01-02-afternoon.jpg" onerror="onerror=null;src='/blog/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">每日免费福利 Top 10 · 2027-01-02 下午版</div></div><div class="info-2"><div class="info-item-1">本期概览：下午版共 10 条，均为今早版之后新出现或新核实到的福利；最紧急一条是 Perplexity Computer 100,000 bonus credits（约 $1,000），2027-01-03 15:59（北京时间）过期；核实来源：官方页实测 8 条 &#x2F; 聚合线索 2 条。新加坡 VPS 本期无年付明显低于 $20 的在售特价，不凑数。 【1】🔥 Perplexity Computer 送 100,000 credits：约 $1,000，明天 15:59 过期（付费计划）✅ 官方页实测 · 核实于 2027-01-02  福利内容：付费 Pro &#x2F; Max（及自助 Enterprise Pro&#x2F;Max）订阅者获得一次性 100,000 Computer bonus credits，用于从 Mac app、Windows app 或 Perplexity CLI 发出的 Computer 任务；另外至 1 月 31 日，在桌面 app&#x2F;CLI 里手动选 DeepSeek V4.1 Flash 1214 或 Amazon Er...</div></div></div></a><a class="pagination-related" href="/blog/2027/01/02/freebies-2027-01-02/" title="每日免费福利 Top 10 · 2027-01-02"><img class="cover" src="/blog/img/covers/freebies-2027-01-02.jpg" onerror="onerror=null;src='/blog/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">每日免费福利 Top 10 · 2027-01-02</div></div><div class="info-2"><div class="info-item-1">本期概览：早上版共 10 条；最紧急一条是 GOG《Anna’s Quest》免费入库，2027-01-02 22:00（北京时间）截止；核实来源：官方页实测 6 条 &#x2F; 聚合线索 4 条。新加坡 VPS 本期无年付明显低于 $20 的在售特价，不凑数。 【1】🔥 GOG《Anna’s Quest》免费入库：今晚 22:00 截止，原价 $19.99⚠️ 聚合站线索待核实 · 核实于 2027-01-02（多家媒体引 GOG 赠送横幅，以 GOG 首页横幅为准）  福利内容：手绘点击冒险游戏《Anna’s Quest》免费领取并永久保留，DRM-free，支持 Windows&#x2F;Mac&#x2F;Linux。 价值&#x2F;原价：原价 $19.99，限免期 $0。 截止时间（北京时间）：2027-01-02 22:00（官方口径 1 月 2 日 14:00 UTC）。 宣传 vs 实际差距：商品页可能同时显示 90% 折扣购买价，那不是免费领取入口；必须走首页赠送横幅。领取即同意接收 GOG 营销邮件，可事后在隐私设置改。 条件标签：免绑卡 · 需 GOG ...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/blog/2026/12/31/research-2026-12-31/" title="每日深度研报 · Stencil AI · 2026-12-31"><img class="cover" src="/blog/img/covers/research-2026-12-31.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-31</div><div class="info-item-2">每日深度研报 · Stencil AI · 2026-12-31</div></div><div class="info-2"><div class="info-item-1">本期选题来自 2026-12-31 每日简报：最高分 Postiz（9.2）已于 2026-12-29 做过深度研报，因此本期选次高分且未做过的 Stencil AI（8.7）。初稿由免费 API 生成，以下数字经逐条核对原始来源，收入均标注来源与可信度，截至 2026-12-31 核对；收入不等于利润。 一句话结论Stencil AI 以自报的一人团队在 2026 年做到 $582,524 支付验证收入（The AI Receipts 汇总 TrustMRR，RevenueCat+Polar 支付数据，可信度高），核心不是模型多强，而是把 AI 输出做成了纹身师能直接打印转印的行业标准格式，并按工作工具而非消费级应用定价（单订阅约 $28&#x2F;月，该站计算）；但 7 月后月收入进入平台期（支付验证），说明单一垂直行业的天花板来得很快——复刻的正确姿势是迁移到相邻「图必须能直接干活」的垂直行业，而不是正面克隆纹身模板。 市场规模：先厘清口径，别把整个纹身市场当成可达市场先泼冷水。商业研究机构对全球纹身市场的估算口径不一：Fortune Business Insights 估...</div></div></div></a><a class="pagination-related" href="/blog/2026/12/29/research-2026-12-29/" title="每日深度研报 · Postiz 开源 AI 社媒排期工具变现分析 · 2026-12-29"><img class="cover" src="/blog/img/covers/research-2026-12-29.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-29</div><div class="info-item-2">每日深度研报 · Postiz 开源 AI 社媒排期工具变现分析 · 2026-12-29</div></div><div class="info-2"><div class="info-item-1">本期选题来自 2026-12-29 每日简报最高分项目（8.8 分）：开源 AI 社媒排期工具 Postiz。以下数字均标注来源与可信度，截至 2026-12-29 核对。 一句话结论Postiz 用 AGPL 开源代码换取 GitHub 分发与开发者信任，再用「渠道数阶梯定价 + 全档位 MCP&#x2F;CLI&#x2F;API」把使用量转成订阅收入；它的增长已被多时点 Stripe 验证快照交叉印证，但真正的护城河不在模型或代码，而在 30+ 平台的开发者应用审核与封号风控——这既是它收钱的理由，也是复刻者最容易低估的成本。  市场规模社媒管理赛道的公开测算分歧极大，必须先说清楚口径问题。The Business Research Company 估计 2025 年全球社媒管理市场为 $34.42B、2026 年为 $43.06B；TrendX Insights 则估计 2025 年仅为 $18.45B。两者相差近一倍，且都包含服务收入而非纯软件订阅，因此只能当作量级参考，不能直接当作软件 TAM，更不能当作某个独立产品的可达市场。 对 Postiz 这类工具而言，更贴近现...</div></div></div></a><a class="pagination-related" href="/blog/2026/12/30/research-2026-12-30/" title="每日深度研报 · CreativeClaw · 2026-12-30"><img class="cover" src="/blog/img/covers/research-2026-12-30.svg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-30</div><div class="info-item-2">每日深度研报 · CreativeClaw · 2026-12-30</div></div><div class="info-2"><div class="info-item-1">本期选题来自 2026-12-30 每日简报最高分项目（9.0 分）：MCP 媒体连接器 CreativeClaw。初稿由免费 API 生成，以下数字经逐条核对原始来源，收入均标注来源与可信度，截至 2026-12-30 核对。 一句话结论CreativeClaw 证明的不是「MCP 必然赚钱」，而是两件更具体的事：用量呈爆发式的 AI 产品，用不过期积分预付费能收到订阅制收不到的现金；把产品放进用户已经在用的 AI 助手目录里，分发可以不靠粉丝。但它 12 月的陡增也说明这种收入能涨多快、就可能跌多快，且利润至今无人能证实。  市场规模先说清口径：目前没有可靠的公开测算能给出「MCP 媒体连接器」这一细分的可达市场（TAM），任何具体数字都属编造，本文不给。 能用来判断量级的，是已验证的现金流本身。CreativeClaw 单个产品近 30 天收入 $531,603（截至 2026-12-29，The AI Receipts 汇总 TrustMRR 的 Polar + Dodo Payments 数据，支付验证），说明「在对话里生成图片&#x2F;视频&#x2F;音频并按量付费...</div></div></div></a><a class="pagination-related" href="/blog/2027/01/01/research-2027-01-01/" title="每日深度研报 · Kolbo.AI · 2027-01-01"><img class="cover" src="/blog/img/covers/research-2027-01-01.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-01</div><div class="info-item-2">每日深度研报 · Kolbo.AI · 2027-01-01</div></div><div class="info-2"><div class="info-item-1">本期选题来自 2027-01-01 每日简报：最高分 CreativeClaw（9.4）已于 2026-12-30 做过深度研报，因此本期选次高分且未做过的 Kolbo.AI（9.1）。初稿由免费 API 生成，以下数字经逐条核对原始来源，收入均标注来源与可信度，截至 2027-01-01 核对；收入不等于利润。  说明：本文所有数字来自给定已核实事实，未公开的信息一律标注。收入为支付流水口径，不等于利润。  一句话结论Kolbo.AI 的核心不是”模型多”，而是把订阅疲劳压缩成一个积分池，并用支付验证过的流水证明了付费意愿；但对独立开发者来说，正面复刻一个全模型工作台并不划算，真正可迁移的是”垂直工作流 + 统一计费”这套做法。 市场规模：没有可靠细分测算，但可以看量级先说清楚：目前没有可引用的 Kolbo.AI 所在细分市场（AI 内容生成工作台&#x2F;聚合订阅）的可靠 TAM 测算，任何”百亿市场”的说法都不该采信。能用的只有两类硬证据。 第一类是支付验证的收入。TrustMRR 页面（Stripe 支付方验证，2026-12-31 更新）显示：近 30 天 $111,...</div></div></div></a><a class="pagination-related" href="/blog/2026/12/30/briefing-2026-12-30/" title="AI 变现情报简报 · 2026-12-30"><img class="cover" src="/blog/img/covers/briefing-2026-12-30.svg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-30</div><div class="info-item-2">AI 变现情报简报 · 2026-12-30</div></div><div class="info-2"><div class="info-item-1"> 本期 20 条：真实变现 6 · 低成本复刻 3 · 海外新玩法 4 · 开源工具 4 · 爆款选题 3。评分按变现证据 35% + 可复刻性 30% + 新鲜度 20% + 爆款潜力 15%。收入数字均标注来源与可信度，截至 2026-12-30 上午核对。  1. 有真实变现证据的 AI 项目⭐9.0 CreativeClaw：一个人做 MCP 媒体连接器，30 天收 $531,603，MRR 却只有约 $10.3K发生了什么：CreativeClaw 把 30 多个图片&#x2F;视频&#x2F;音频模型接到 Claude、ChatGPT 等 8 个 AI 客户端，只需一个 MCP 地址，外加 16 个命名技能。The AI Receipts 汇总 TrustMRR 验证数据：截至 2026-12-29，近 30 天收入 $531,603、累计 $908,960，11 月 $172,302，12 月到 29 日约 $522,140（该站计算）；MRR 仅约 $10.3K。另一篇 12-29 的案例拆解给出截至 12-27 的口径：30 天 $500,359、MRR $10...</div></div></div></a><a class="pagination-related" href="/blog/2027/01/02/briefing-2027-01-02/" title="AI 变现情报简报 · 2027-01-02"><img class="cover" src="/blog/img/covers/briefing-2027-01-02.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-02</div><div class="info-item-2">AI 变现情报简报 · 2027-01-02</div></div><div class="info-2"><div class="info-item-1"> 本期 20 条：有真实变现证据的 AI 项目 5 条、普通人低成本可复刻的生意 4 条、海外新玩法 4 条、可直接使用的开源工具 4 条、爆款内容选题 3 条。评分权重：变现证据强度 35% + 可复刻性&#x2F;低成本 30% + 新鲜度 20% + 内容爆款潜力 15%。收入数字均标注来源、截至时间与可信度；收入不等于利润，模型调用、广告、平台抽成与税费未扣除的会特别说明。本期一条主线很清楚：免费小工具先建立信任，付费卖的是「做完的交付物」，不是工具本身。  1. 有真实变现证据的 AI 项目⭐9.2 The Anti Job Board：不填申请表，直接给招聘负责人发邮件，两个月 $34,069 MRR 发生了什么：英国独立开发者 Aditya Bansal 2026 年 11 月上线 The Anti Job Board。它不帮求职者把申请表填得更快，而是跳过表格：贴上 LinkedIn、写清岗位&#x2F;地点&#x2F;薪资底线&#x2F;语气，每天早上从创业公司自己的 Greenhouse、Ashby、Lever、Workable、Recruitee 页面和 Y...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/blog/img/avatar.svg" onerror="this.onerror=null;this.src='/blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Simon Yang</div><div class="author-info-description">Simon Yang 的个人博客，记录 AI 工具、创作与日常思考。</div><div class="site-data"><a href="/blog/archives/"><div class="headline">文章</div><div class="length-num">30</div></a><a href="/blog/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/blog/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/yzxiang01" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%82%E5%9C%BA%E8%A7%84%E6%A8%A1"><span class="toc-number">1.</span> <span class="toc-text">市场规模</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%A7%E5%93%81%E6%9C%BA%E5%88%B6%E6%8B%86%E8%A7%A3"><span class="toc-number">2.</span> <span class="toc-text">产品机制拆解</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%8D%E8%B4%B9%E5%B1%82%EF%BC%9A%E5%85%88%E8%AF%81%E6%98%8E%E6%9C%BA%E5%88%B6%EF%BC%8C%E5%86%8D%E8%B0%88%E6%94%B6%E8%B4%B9"><span class="toc-number">2.1.</span> <span class="toc-text">免费层：先证明机制，再谈收费</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%98%E8%B4%B9%E5%B1%82%EF%BC%9A%E5%8D%96%E6%AF%8F%E6%97%A5%E6%B8%85%E5%8D%95%EF%BC%8C%E4%B8%8D%E5%8D%96%E5%B7%A5%E5%85%B7"><span class="toc-number">2.2.</span> <span class="toc-text">付费层：卖每日清单，不卖工具</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AB%9E%E5%93%81%E4%B8%8E%E5%B7%AE%E5%BC%82%E5%8C%96"><span class="toc-number">3.</span> <span class="toc-text">竞品与差异化</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%98%E7%8E%B0%E8%AF%81%E6%8D%AE%E4%B8%8E%E5%8F%AF%E4%BF%A1%E5%BA%A6"><span class="toc-number">4.</span> <span class="toc-text">变现证据与可信度</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%8D%E5%88%BB%E6%88%90%E6%9C%AC%E4%B8%8E%E6%AD%A5%E9%AA%A4"><span class="toc-number">5.</span> <span class="toc-text">复刻成本与步骤</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A3%8E%E9%99%A9"><span class="toc-number">6.</span> <span class="toc-text">风险</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%99%E6%9C%89%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91%E7%BB%8F%E9%AA%8C%E7%9A%84%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E8%80%85%E7%9A%84%E5%8A%A8%E6%89%8B%E5%BB%BA%E8%AE%AE"><span class="toc-number">7.</span> <span class="toc-text">给有后端开发经验的独立开发者的动手建议</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9D%A5%E6%BA%90"><span class="toc-number">8.</span> <span class="toc-text">来源</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/oss-radar-2027-01-02/" title="开源项目雷达 Top 5 · 2027-01-02"><img src="/blog/img/covers/oss-radar-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="开源项目雷达 Top 5 · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/oss-radar-2027-01-02/" title="开源项目雷达 Top 5 · 2027-01-02">开源项目雷达 Top 5 · 2027-01-02</a><time datetime="2027-01-02T12:58:00.000Z" title="发表于 2027-01-02 20:58:00">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/freebies-2027-01-02-afternoon/" title="每日免费福利 Top 10 · 2027-01-02 下午版"><img src="/blog/img/covers/freebies-2027-01-02-afternoon.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日免费福利 Top 10 · 2027-01-02 下午版"/></a><div class="content"><a class="title" href="/blog/2027/01/02/freebies-2027-01-02-afternoon/" title="每日免费福利 Top 10 · 2027-01-02 下午版">每日免费福利 Top 10 · 2027-01-02 下午版</a><time datetime="2027-01-02T08:27:00.000Z" title="发表于 2027-01-02 16:27:00">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/research-2027-01-02/" title="每日深度研报 · The Anti Job Board · 2027-01-02"><img src="/blog/img/covers/research-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日深度研报 · The Anti Job Board · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/research-2027-01-02/" title="每日深度研报 · The Anti Job Board · 2027-01-02">每日深度研报 · The Anti Job Board · 2027-01-02</a><time datetime="2027-01-02T02:51:44.000Z" title="发表于 2027-01-02 10:51:44">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/freebies-2027-01-02/" title="每日免费福利 Top 10 · 2027-01-02"><img src="/blog/img/covers/freebies-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日免费福利 Top 10 · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/freebies-2027-01-02/" title="每日免费福利 Top 10 · 2027-01-02">每日免费福利 Top 10 · 2027-01-02</a><time datetime="2027-01-02T01:27:00.000Z" title="发表于 2027-01-02 09:27:00">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/briefing-2027-01-02/" title="AI 变现情报简报 · 2027-01-02"><img src="/blog/img/covers/briefing-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="AI 变现情报简报 · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/briefing-2027-01-02/" title="AI 变现情报简报 · 2027-01-02">AI 变现情报简报 · 2027-01-02</a><time datetime="2027-01-02T00:09:47.000Z" title="发表于 2027-01-02 08:09:47">2027-01-02</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2027 By Simon Yang</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/blog/js/utils.js?v=5.7.3"></script><script src="/blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

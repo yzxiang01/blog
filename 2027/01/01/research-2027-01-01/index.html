@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>每日深度研报 · Kolbo.AI · 2027-01-01 | Simon Yang 的博客</title><meta name="author" content="Simon Yang"><meta name="copyright" content="Simon Yang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本期选题来自 2027-01-01 每日简报：最高分 CreativeClaw（9.4）已于 2026-12-30 做过深度研报，因此本期选次高分且未做过的 Kolbo.AI（9.1）。初稿由免费 API 生成，以下数字经逐条核对原始来源，收入均标注来源与可信度，截至 2027-01-01 核对；收入不等于利润。  说明：本文所有数字来自给定已核实事实，未公开的信息一律标注。收入为支付流水口径，不">
+<meta property="og:type" content="article">
+<meta property="og:title" content="每日深度研报 · Kolbo.AI · 2027-01-01">
+<meta property="og:url" content="https://yzxiang01.github.io/blog/2027/01/01/research-2027-01-01/index.html">
+<meta property="og:site_name" content="Simon Yang 的博客">
+<meta property="og:description" content="本期选题来自 2027-01-01 每日简报：最高分 CreativeClaw（9.4）已于 2026-12-30 做过深度研报，因此本期选次高分且未做过的 Kolbo.AI（9.1）。初稿由免费 API 生成，以下数字经逐条核对原始来源，收入均标注来源与可信度，截至 2027-01-01 核对；收入不等于利润。  说明：本文所有数字来自给定已核实事实，未公开的信息一律标注。收入为支付流水口径，不">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://yzxiang01.github.io/blog/img/covers/research-2027-01-01.jpg">
+<meta property="article:published_time" content="2027-01-01T02:47:00.000Z">
+<meta property="article:modified_time" content="2027-01-01T02:50:59.289Z">
+<meta property="article:author" content="Simon Yang">
+<meta property="article:tag" content="AI变现">
+<meta property="article:tag" content="创意工具">
+<meta property="article:tag" content="深度研报">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://yzxiang01.github.io/blog/img/covers/research-2027-01-01.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "每日深度研报 · Kolbo.AI · 2027-01-01",
+  "url": "https://yzxiang01.github.io/blog/2027/01/01/research-2027-01-01/",
+  "image": "https://yzxiang01.github.io/blog/img/covers/research-2027-01-01.jpg",
+  "datePublished": "2027-01-01T02:47:00.000Z",
+  "dateModified": "2027-01-01T02:50:59.289Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Simon Yang",
+      "url": "https://yzxiang01.github.io/blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/blog/img/avatar.svg"><link rel="canonical" href="https://yzxiang01.github.io/blog/2027/01/01/research-2027-01-01/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/blog/',
+  algolia: undefined,
+  localSearch: {"path":"/blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '每日深度研报 · Kolbo.AI · 2027-01-01',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/blog/css/custom.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/blog/img/avatar.svg" onerror="this.onerror=null;this.src='/blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/blog/archives/"><div class="headline">文章</div><div class="length-num">30</div></a><a href="/blog/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/blog/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tools/markdown/"><i class="fa-fw fas fa-tools"></i><span> Markdown工具</span></a></div><div class="menus_item"><a class="site-page" href="/blog/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/blog/img/covers/research-2027-01-01.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/blog/"><span class="site-name">Simon Yang 的博客</span></a><a class="nav-page-title" href="/blog/"><span class="site-name">每日深度研报 · Kolbo.AI · 2027-01-01</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tools/markdown/"><i class="fa-fw fas fa-tools"></i><span> Markdown工具</span></a></div><div class="menus_item"><a class="site-page" href="/blog/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">每日深度研报 · Kolbo.AI · 2027-01-01</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2027-01-01T02:47:00.000Z" title="发表于 2027-01-01 10:47:00">2027-01-01</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2027-01-01T02:50:59.289Z" title="更新于 2027-01-01 10:50:59">2027-01-01</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/blog/categories/%E6%AF%8F%E6%97%A5%E6%B7%B1%E5%BA%A6%E7%A0%94%E6%8A%A5/">每日深度研报</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>本期选题来自 2027-01-01 每日简报：最高分 CreativeClaw（9.4）已于 2026-12-30 做过深度研报，因此本期选次高分且未做过的 Kolbo.AI（9.1）。初稿由免费 API 生成，以下数字经逐条核对原始来源，收入均标注来源与可信度，截至 2027-01-01 核对；收入不等于利润。</p>
+<blockquote>
+<p>说明：本文所有数字来自给定已核实事实，未公开的信息一律标注。收入为支付流水口径，不等于利润。</p>
+</blockquote>
+<h2 id="一句话结论"><a href="#一句话结论" class="headerlink" title="一句话结论"></a>一句话结论</h2><p>Kolbo.AI 的核心不是”模型多”，而是把订阅疲劳压缩成一个积分池，并用支付验证过的流水证明了付费意愿；但对独立开发者来说，正面复刻一个全模型工作台并不划算，真正可迁移的是”垂直工作流 + 统一计费”这套做法。</p>
+<h2 id="市场规模：没有可靠细分测算，但可以看量级"><a href="#市场规模：没有可靠细分测算，但可以看量级" class="headerlink" title="市场规模：没有可靠细分测算，但可以看量级"></a>市场规模：没有可靠细分测算，但可以看量级</h2><p>先说清楚：目前没有可引用的 Kolbo.AI 所在细分市场（AI 内容生成工作台&#x2F;聚合订阅）的可靠 TAM 测算，任何”百亿市场”的说法都不该采信。能用的只有两类硬证据。</p>
+<p>第一类是支付验证的收入。TrustMRR 页面（Stripe 支付方验证，2026-12-31 更新）显示：近 30 天 $111,739、MRR $62,285、累计 $621,945。同一页面正文另有较旧快照，约 $44.8K MRR、721 订阅、累计约 $401K——说明不同日期快照浮动明显，引用应以 12-31 为准。这些数字只能说明”一个独立产品能做到这个量级”，不能外推市场天花板。</p>
+<p>第二类是价格带。官网定价（2026-12-24 核查、12-31 更新）从 Free 50 积分&#x2F;月，到 Lite $27、Standard $45、Professional $89，最高 Max $999&#x2F;125000 积分；年付约 8 折；一次性积分包 $15&#x2F;1000 起、永不过期；订阅积分在付费期内可结转至 3 倍月额。这个价格结构本身就在回答市场问题：用户愿意为”一个池子”付多少钱。</p>
+<p>一池积分解决的其实是订阅疲劳。官网对比口径（2026-12-24 读取各厂商页）称，单独订 Midjourney Basic $10、Runway Standard $15、Suno Pro $10、ElevenLabs Starter $6、Claude Pro $20，前五项合计 $61&#x2F;月。Kolbo 的 Lite $27 低于这个合计，但高于多数竞品的入门价——它卖的不是单一能力，而是”不用管五张账单”的省心。这是判断其定价合理性的关键，也是它最容易被复制、也最容易被价格战冲击的地方。</p>
+<h2 id="竞品格局：起价不占优，靠池子和工作台撑"><a href="#竞品格局：起价不占优，靠池子和工作台撑" class="headerlink" title="竞品格局：起价不占优，靠池子和工作台撑"></a>竞品格局：起价不占优，靠池子和工作台撑</h2><table>
+<thead>
+<tr>
+<th>产品</th>
+<th>起价&#x2F;档位</th>
+<th>模型数或定位</th>
+<th>核查日期</th>
+<th>来源与立场</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kolbo.AI</td>
+<td>Free 50 积分；Lite $27；Standard $45；Professional $89；最高 Max $999</td>
+<td>100+ 图&#x2F;视&#x2F;音&#x2F;语音&#x2F;聊天模型，共用一个积分池</td>
+<td>2026-12-24 核查、12-31 更新</td>
+<td>官网定价说明（厂商自述）</td>
+</tr>
+<tr>
+<td>Higgsfield</td>
+<td>Starter $19；Plus $59</td>
+<td>40+ 模型</td>
+<td>2026-12-08 至 12-10</td>
+<td>厂商自家对比博客（有立场）</td>
+</tr>
+<tr>
+<td>Magnific（原 Freepik，2026-04-28 更名）</td>
+<td>Premium $20；Plus $45</td>
+<td>图视音一池 + 素材库</td>
+<td>同上</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>Krea</td>
+<td>Basic $9；Pro $35（解锁全部视频）</td>
+<td>150+ 模型</td>
+<td>同上</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>Runway</td>
+<td>Standard $15</td>
+<td>视频为主</td>
+<td>同上</td>
+<td>同上</td>
+</tr>
+</tbody></table>
+<p>注意两点。其一，竞品价格来自 Higgsfield 自家对比博客，有立场，且价格会变，只能当量级参考。其二，Kolbo 起价 $27 高于 Higgsfield $19、Magnific $20、Krea $9、Runway $15——它没有打价格战，靠的是三件事：模型覆盖面（100+ 对 40+&#x2F;150+ 各有说法）、”一个池子”的计费体验、以及工作台形态而非单点工具。这个定位能不能长期撑住，取决于它是否真的把”跨模型切换”做成了用户离不开的流程，而不是一个模型列表页。这一点公开资料未披露使用深度数据，属未核实。</p>
+<h2 id="变现证据可信度：支付验证是真的，利润是未知的"><a href="#变现证据可信度：支付验证是真的，利润是未知的" class="headerlink" title="变现证据可信度：支付验证是真的，利润是未知的"></a>变现证据可信度：支付验证是真的，利润是未知的</h2><p>逐条标注：</p>
+<ul>
+<li>近 30 天 $111,739、MRR $62,285、累计 $621,945：TrustMRR，Stripe 支付方验证，2026-12-31 更新，可信度高。</li>
+<li>旧快照约 $44.8K MRR &#x2F; 721 订阅 &#x2F; 累计约 $401K：同一页面正文，日期较早，属历史快照，可信度中等，仅用于看增长方向。</li>
+<li>生成成本：未公开。这是最大的信息缺口。100+ 模型意味着它要向多家上游付推理费，流水 $111,739 不等于利润，毛利结构完全无法从公开信息推算，任何”高毛利”的说法都是猜测。</li>
+<li>创始人自报：Zohar Vanunu 2025 年 7 月发帖称六个月前炒掉开发团队、用 Lovable 做了平台 80%，后用 Cursor、Claude Code 推进（MissumAI 引 X 帖，创始人自报）。简报另称其有 6 年导演&#x2F;剪辑&#x2F;3D 经验、起步不会编程——此为报道口径，未经独立核实。</li>
+</ul>
+<p>结论：收入侧证据扎实（支付验证），成本侧和获客侧证据缺失。对读者的实际意义是——可以相信”有人愿意付钱”，不能相信”这门生意一定赚钱”。</p>
+<h2 id="复刻成本与步骤：后端能力才是护城河"><a href="#复刻成本与步骤：后端能力才是护城河" class="headerlink" title="复刻成本与步骤：后端能力才是护城河"></a>复刻成本与步骤：后端能力才是护城河</h2><p>先说定性判断：正面克隆一个 100+ 模型工作台，成本不在模型接入，而在计费、路由、风控和上游商务谈判。对”有后端开发经验、想做 AI 工具的独立开发者”来说，前四项恰好是优势区，模型数量反而是最容易堆的部分。以下分阶段，成本只给定性描述和已知价格锚点，不编造预算数字。</p>
+<p><strong>阶段一：验证。</strong> 不做产品，先确认一个垂直场景里”多模型切换 + 一池积分”是否真的省事。可用现有工具手工跑通流程，记录用户实际调用哪些模型、频次如何。成本：时间为主，工具订阅可用已知价格锚点（如 Kolbo Lite $27&#x2F;月、竞品 $9–$20&#x2F;月档）做上限参照。</p>
+<p><strong>阶段二：原型。</strong> 简报建议先无代码&#x2F;AI 编程做周末原型——这是合理路径，Kolbo 创始人自报用 Lovable 做了平台 80% 也印证了可行性（创始人自报，非独立核实）。原型阶段只接 2–3 个模型，验证”一个池子”的交互是否成立。</p>
+<p><strong>阶段三：计费与积分系统。</strong> 这是独立开发者的主战场。需要设计：积分扣减的原子性、订阅积分结转规则（Kolbo 是付费期内可结转至 3 倍月额）、一次性积分包永不过期、退款与争议处理。这些规则直接决定积分负债规模，做错会变成财务黑洞。</p>
+<p><strong>阶段四：模型路由。</strong> 按任务类型、成本、延迟路由到不同上游，并保留降级路径。上游越多，路由和故障切换越复杂——这是”100+ 模型”的真实成本所在，公开资料未披露 Kolbo 的路由策略，属未核实。</p>
+<p><strong>阶段五：上线与获客。</strong> 简报提到”免费一对一教学通话获客、再补支付”是复刻建议，并非已证实 Kolbo 实际获客渠道，须区分。支付可后置，但计费逻辑要前置设计好。</p>
+<h2 id="风险：五个方向都要盯"><a href="#风险：五个方向都要盯" class="headerlink" title="风险：五个方向都要盯"></a>风险：五个方向都要盯</h2><ol>
+<li><strong>上游模型涨价或断供。</strong> 100+ 模型依赖多家供应商，任何一家调价或收紧 API 条款都会直接压毛利。生成成本未公开，风险敞口无法量化。</li>
+<li><strong>竞品价格战。</strong> Kolbo 起价 $27 高于多数竞品起价，一旦 Krea、Higgsfield 等把”一池积分”做成标配，溢价空间会被压缩。</li>
+<li><strong>积分负债与结转。</strong> 订阅积分可结转至 3 倍月额、一次性积分永不过期——这两条对用户友好，但会形成递延负债，需要精细的履约成本测算。公开资料未披露其负债处理方式。</li>
+<li><strong>版权与模型许可。</strong> 聚合多模型涉及各上游的使用条款、商用授权和内容版权归属，条款差异大，合规成本未公开。</li>
+<li><strong>平台依赖。</strong> 创始人自报用 Lovable、Cursor、Claude Code 推进开发，工具链依赖是现实风险；产品侧则依赖上游 API 的稳定性。</li>
+</ol>
+<h2 id="动手建议：别克隆工作台，切垂直工作流"><a href="#动手建议：别克隆工作台，切垂直工作流" class="headerlink" title="动手建议：别克隆工作台，切垂直工作流"></a>动手建议：别克隆工作台，切垂直工作流</h2><p>面向有后端开发经验的独立开发者，给三步可执行动作和止损线。</p>
+<p><strong>第一步（1–2 周）：选一个垂直工作流，而不是全模型工作台。</strong> 例如”短视频口播一条龙”或”电商主图批量生成”这类有明确输入输出的流程，内部接 2–3 个模型即可。判断标准：这个流程里用户是否真的需要跨模型切换？如果只需要一个模型，那一池积分没有价值。</p>
+<p><strong>第二步（2–4 周）：先把计费做对，再谈模型数量。</strong> 积分扣减、结转上限、退款规则三件事定死再上线。这是你的后端优势区，也是多数竞品做得粗糙的地方。</p>
+<p><strong>第三步：用免费教学通话验证付费意愿，再补支付。</strong> 这是简报建议的获客路径，属建议而非已验证事实，但逻辑上适合独立开发者冷启动。</p>
+<p><strong>止损标准（建议自定，非行业标准）：</strong> 若 4 周内无法让 10 个真实用户完成一次完整工作流并愿意留下联系方式，说明场景选错，换垂直方向而不是加模型；若计费系统出现无法对账的积分缺口，先停下扩模型，修账本。不要承诺赚钱，也不要把”模型多”当成差异化——Kolbo 的支付验证证明的是”省心”能卖钱，不是”模型数量”能卖钱。</p>
+<h2 id="来源链接列表"><a href="#来源链接列表" class="headerlink" title="来源链接列表"></a>来源链接列表</h2><ul>
+<li>MissumAI（Kolbo.AI 报道，更新 2026-12-31）：<a target="_blank" rel="noopener" href="https://missumai.com/stories/apps-built-by-people-who-never-coded">https://missumai.com/stories/apps-built-by-people-who-never-coded</a></li>
+<li>Kolbo.AI 官网定价说明（2026-12-24 核查、12-31 更新）：<a target="_blank" rel="noopener" href="https://kolbo.ai/blog/kolbo-ai-pricing-explained">https://kolbo.ai/blog/kolbo-ai-pricing-explained</a></li>
+<li>Higgsfield 厂商对比博客（2026-12-08 至 12-10 核查，厂商立场）：<a target="_blank" rel="noopener" href="https://higgsfield.ai/blog/best-all-in-one-subscription-ai-images-video">https://higgsfield.ai/blog/best-all-in-one-subscription-ai-images-video</a></li>
+<li>TrustMRR 收入页（Stripe 支付验证，2026-12-31 更新）：事实简报所引页面，链接未在给定材料中单独列出，引用时以”TrustMRR Stripe 支付验证页”标注。</li>
+</ul>
+<hr>
+<p><em>署名：Simon Yang</em></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://yzxiang01.github.io/blog">Simon Yang</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://yzxiang01.github.io/blog/2027/01/01/research-2027-01-01/">https://yzxiang01.github.io/blog/2027/01/01/research-2027-01-01/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://yzxiang01.github.io/blog" target="_blank">Simon Yang 的博客</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/blog/tags/AI%E5%8F%98%E7%8E%B0/">AI变现</a><a class="post-meta__tags" href="/blog/tags/%E6%B7%B1%E5%BA%A6%E7%A0%94%E6%8A%A5/">深度研报</a><a class="post-meta__tags" href="/blog/tags/%E5%88%9B%E6%84%8F%E5%B7%A5%E5%85%B7/">创意工具</a></div><div class="post-share"><div class="social-share" data-image="/blog/img/covers/research-2027-01-01.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/blog/2027/01/01/freebies-2027-01-01-afternoon/" title="每日免费福利 Top 10 · 2027-01-01 下午版"><img class="cover" src="/blog/img/covers/freebies-2027-01-01-afternoon.jpg" onerror="onerror=null;src='/blog/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">每日免费福利 Top 10 · 2027-01-01 下午版</div></div><div class="info-2"><div class="info-item-1">本期概览：下午版共 7 条（均为早上版之后新核实，不重复早上版）；最紧急一条是 Zapier MCP 免费调用，2027-01-06 01:00（北京时间）截止；核实来源：官方页实测 1 条 &#x2F; 聚合线索 6 条。 【1】🔥 Zapier MCP 工具调用免费：至 1 月 6 日 01:00，不扣任务数✅ 官方页实测 · 核实于 2027-01-01  福利内容：Zapier MCP 成功工具调用在免费期内不消耗任务（task），可让 AI 助手连接 10,000+ 应用执行动作；Free 计划本身含 100 tasks&#x2F;月与 Zapier MCP。 价值&#x2F;原价：官方未公布单次调用折算金额，不折算；免费期后每次成功调用扣 1 task。 截止时间（北京时间）：2027-01-06 01:00（官方写 Jan. 5, 2027 noon Eastern Time）。 条件标签：免绑卡（Free 计划） · 需 Zapier 账号 · 成功调用才计费规则 额度&#x2F;有效期类型：限时免费调用，非额度包；到期后按计划任务数扣减。  领取&#x2F;使...</div></div></div></a><a class="pagination-related" href="/blog/2027/01/01/freebies-2027-01-01/" title="每日免费福利 Top 10 · 2027-01-01"><img class="cover" src="/blog/img/covers/freebies-2027-01-01.jpg" onerror="onerror=null;src='/blog/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">每日免费福利 Top 10 · 2027-01-01</div></div><div class="info-2"><div class="info-item-1">本期概览：元旦早上版共 10 条；最紧急一条是 Replit Pro 免费 2 个月，2027-01-01 15:59（北京时间）截止；核实来源：官方页实测 9 条 &#x2F; 聚合线索 1 条。 【1】🔥 Replit Pro 免费 2 个月：约 $200 价值，今天 15:59 截止，需工作邮箱✅ 官方页实测 · 核实于 2027-01-01  福利内容：新注册用户免费 2 个月 Replit Pro（最多 15 名协作者、最多 10 个并行 Agent 任务、多 Agent 模式、Workspace 额度池可滚存到下月），自邮箱验证通过时起算。 价值&#x2F;原价：Pro 常规价约 $100&#x2F;月，2 个月约 $200（官方活动页未标原价，此为其定价页常规价）。 截止时间（北京时间）：2027-01-01 15:59（官方写 2026-12-31 23:59 PST）。 条件标签：免绑卡 · 需工作邮箱（公司域名） · 新用户 · 个人邮箱不合格 额度&#x2F;有效期类型：一次性 2 个月试用型权益；官方未说明到期后自动续费方式，因不要求绑卡、无卡可扣，到期...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/blog/2027/01/02/research-2027-01-02/" title="每日深度研报 · The Anti Job Board · 2027-01-02"><img class="cover" src="/blog/img/covers/research-2027-01-02.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-02</div><div class="info-item-2">每日深度研报 · The Anti Job Board · 2027-01-02</div></div><div class="info-2"><div class="info-item-1">本期选题来自 2027-01-02 每日简报最高分项目 The Anti Job Board（9.2）。初稿由免费 API 生成，以下数字经逐条核对原始来源，收入均标注来源、截至时间与可信度；收入不等于利润，抓取、邮箱验证与模型调用成本未扣除的会特别说明。  一句话结论：The Anti Job Board 不帮求职者更快填申请表，而是跳过表格——每天把匹配岗位、具名招聘负责人和一封可直接发送的「作品证明」邮件草稿送到用户面前，用户从自己的 Gmail 发出。上线约两个月，支付方验证的 MRR 已达 $34,069（TrustMRR，Stripe 同步，2026-12-31）。它验证的不是「AI 求职」这个大概念，而是一个更窄的组合：免费样本先证明机制，付费卖每日清单加草稿。  市场规模没有可靠公开数据能给出这个细分市场的 TAM（总可寻址市场），本文不编造。能侧面说明需求强度的，是已核实的运营与付费数字：  岗位供给：站点自称自动读取 17,000+ 家公司、178,000+ 个在招岗位（截至 2026-12-31，站点自报口径，未经第三方审计）。 查询量：62,000+ 次查...</div></div></div></a><a class="pagination-related" href="/blog/2026/12/31/research-2026-12-31/" title="每日深度研报 · Stencil AI · 2026-12-31"><img class="cover" src="/blog/img/covers/research-2026-12-31.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-31</div><div class="info-item-2">每日深度研报 · Stencil AI · 2026-12-31</div></div><div class="info-2"><div class="info-item-1">本期选题来自 2026-12-31 每日简报：最高分 Postiz（9.2）已于 2026-12-29 做过深度研报，因此本期选次高分且未做过的 Stencil AI（8.7）。初稿由免费 API 生成，以下数字经逐条核对原始来源，收入均标注来源与可信度，截至 2026-12-31 核对；收入不等于利润。 一句话结论Stencil AI 以自报的一人团队在 2026 年做到 $582,524 支付验证收入（The AI Receipts 汇总 TrustMRR，RevenueCat+Polar 支付数据，可信度高），核心不是模型多强，而是把 AI 输出做成了纹身师能直接打印转印的行业标准格式，并按工作工具而非消费级应用定价（单订阅约 $28&#x2F;月，该站计算）；但 7 月后月收入进入平台期（支付验证），说明单一垂直行业的天花板来得很快——复刻的正确姿势是迁移到相邻「图必须能直接干活」的垂直行业，而不是正面克隆纹身模板。 市场规模：先厘清口径，别把整个纹身市场当成可达市场先泼冷水。商业研究机构对全球纹身市场的估算口径不一：Fortune Business Insights 估...</div></div></div></a><a class="pagination-related" href="/blog/2026/12/30/research-2026-12-30/" title="每日深度研报 · CreativeClaw · 2026-12-30"><img class="cover" src="/blog/img/covers/research-2026-12-30.svg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-30</div><div class="info-item-2">每日深度研报 · CreativeClaw · 2026-12-30</div></div><div class="info-2"><div class="info-item-1">本期选题来自 2026-12-30 每日简报最高分项目（9.0 分）：MCP 媒体连接器 CreativeClaw。初稿由免费 API 生成，以下数字经逐条核对原始来源，收入均标注来源与可信度，截至 2026-12-30 核对。 一句话结论CreativeClaw 证明的不是「MCP 必然赚钱」，而是两件更具体的事：用量呈爆发式的 AI 产品，用不过期积分预付费能收到订阅制收不到的现金；把产品放进用户已经在用的 AI 助手目录里，分发可以不靠粉丝。但它 12 月的陡增也说明这种收入能涨多快、就可能跌多快，且利润至今无人能证实。  市场规模先说清口径：目前没有可靠的公开测算能给出「MCP 媒体连接器」这一细分的可达市场（TAM），任何具体数字都属编造，本文不给。 能用来判断量级的，是已验证的现金流本身。CreativeClaw 单个产品近 30 天收入 $531,603（截至 2026-12-29，The AI Receipts 汇总 TrustMRR 的 Polar + Dodo Payments 数据，支付验证），说明「在对话里生成图片&#x2F;视频&#x2F;音频并按量付费...</div></div></div></a><a class="pagination-related" href="/blog/2026/12/29/research-2026-12-29/" title="每日深度研报 · Postiz 开源 AI 社媒排期工具变现分析 · 2026-12-29"><img class="cover" src="/blog/img/covers/research-2026-12-29.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-29</div><div class="info-item-2">每日深度研报 · Postiz 开源 AI 社媒排期工具变现分析 · 2026-12-29</div></div><div class="info-2"><div class="info-item-1">本期选题来自 2026-12-29 每日简报最高分项目（8.8 分）：开源 AI 社媒排期工具 Postiz。以下数字均标注来源与可信度，截至 2026-12-29 核对。 一句话结论Postiz 用 AGPL 开源代码换取 GitHub 分发与开发者信任，再用「渠道数阶梯定价 + 全档位 MCP&#x2F;CLI&#x2F;API」把使用量转成订阅收入；它的增长已被多时点 Stripe 验证快照交叉印证，但真正的护城河不在模型或代码，而在 30+ 平台的开发者应用审核与封号风控——这既是它收钱的理由，也是复刻者最容易低估的成本。  市场规模社媒管理赛道的公开测算分歧极大，必须先说清楚口径问题。The Business Research Company 估计 2025 年全球社媒管理市场为 $34.42B、2026 年为 $43.06B；TrendX Insights 则估计 2025 年仅为 $18.45B。两者相差近一倍，且都包含服务收入而非纯软件订阅，因此只能当作量级参考，不能直接当作软件 TAM，更不能当作某个独立产品的可达市场。 对 Postiz 这类工具而言，更贴近现...</div></div></div></a><a class="pagination-related" href="/blog/2026/12/30/briefing-2026-12-30/" title="AI 变现情报简报 · 2026-12-30"><img class="cover" src="/blog/img/covers/briefing-2026-12-30.svg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-30</div><div class="info-item-2">AI 变现情报简报 · 2026-12-30</div></div><div class="info-2"><div class="info-item-1"> 本期 20 条：真实变现 6 · 低成本复刻 3 · 海外新玩法 4 · 开源工具 4 · 爆款选题 3。评分按变现证据 35% + 可复刻性 30% + 新鲜度 20% + 爆款潜力 15%。收入数字均标注来源与可信度，截至 2026-12-30 上午核对。  1. 有真实变现证据的 AI 项目⭐9.0 CreativeClaw：一个人做 MCP 媒体连接器，30 天收 $531,603，MRR 却只有约 $10.3K发生了什么：CreativeClaw 把 30 多个图片&#x2F;视频&#x2F;音频模型接到 Claude、ChatGPT 等 8 个 AI 客户端，只需一个 MCP 地址，外加 16 个命名技能。The AI Receipts 汇总 TrustMRR 验证数据：截至 2026-12-29，近 30 天收入 $531,603、累计 $908,960，11 月 $172,302，12 月到 29 日约 $522,140（该站计算）；MRR 仅约 $10.3K。另一篇 12-29 的案例拆解给出截至 12-27 的口径：30 天 $500,359、MRR $10...</div></div></div></a><a class="pagination-related" href="/blog/2027/01/01/briefing-2027-01-01/" title="AI 变现情报简报 · 2027-01-01"><img class="cover" src="/blog/img/covers/briefing-2027-01-01.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-01</div><div class="info-item-2">AI 变现情报简报 · 2027-01-01</div></div><div class="info-2"><div class="info-item-1"> 本期 20 条：有真实变现证据的 AI 项目 5 条、普通人低成本可复刻的生意 4 条、海外新玩法 4 条、可直接使用的开源工具 4 条、爆款内容选题 3 条。评分权重：变现证据强度 35% + 可复刻性&#x2F;低成本 30% + 新鲜度 20% + 内容爆款潜力 15%。收入数字均标注来源、截至时间与可信度；收入不等于利润，模型调用、广告、税费等成本未扣除的会特别说明。  1. 有真实变现证据的 AI 项目⭐9.4 CreativeClaw：住在 Claude&#x2F;ChatGPT 里的创作工作室，近 30 天收 $568,649 发生了什么：CreativeClaw 不做独立 App，而是把图片、视频、音频生成塞进 Claude、ChatGPT 等 AI 助手对话里，用户在聊天窗口里直接出图出片。2026 年 4 月首笔收入只有 $30，12 月单月爆发。 钱是怎么赚的：主要卖预付积分，$10 买 1,000 积分，订阅只是小头。TrustMRR 于 2026-12-31 显示近 30 天收入 $568,649、累计 $956,422，而 MRR 仅 $10,080...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/blog/img/avatar.svg" onerror="this.onerror=null;this.src='/blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Simon Yang</div><div class="author-info-description">Simon Yang 的个人博客，记录 AI 工具、创作与日常思考。</div><div class="site-data"><a href="/blog/archives/"><div class="headline">文章</div><div class="length-num">30</div></a><a href="/blog/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/blog/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/yzxiang01" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E5%8F%A5%E8%AF%9D%E7%BB%93%E8%AE%BA"><span class="toc-number">1.</span> <span class="toc-text">一句话结论</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%82%E5%9C%BA%E8%A7%84%E6%A8%A1%EF%BC%9A%E6%B2%A1%E6%9C%89%E5%8F%AF%E9%9D%A0%E7%BB%86%E5%88%86%E6%B5%8B%E7%AE%97%EF%BC%8C%E4%BD%86%E5%8F%AF%E4%BB%A5%E7%9C%8B%E9%87%8F%E7%BA%A7"><span class="toc-number">2.</span> <span class="toc-text">市场规模：没有可靠细分测算，但可以看量级</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AB%9E%E5%93%81%E6%A0%BC%E5%B1%80%EF%BC%9A%E8%B5%B7%E4%BB%B7%E4%B8%8D%E5%8D%A0%E4%BC%98%EF%BC%8C%E9%9D%A0%E6%B1%A0%E5%AD%90%E5%92%8C%E5%B7%A5%E4%BD%9C%E5%8F%B0%E6%92%91"><span class="toc-number">3.</span> <span class="toc-text">竞品格局：起价不占优，靠池子和工作台撑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%98%E7%8E%B0%E8%AF%81%E6%8D%AE%E5%8F%AF%E4%BF%A1%E5%BA%A6%EF%BC%9A%E6%94%AF%E4%BB%98%E9%AA%8C%E8%AF%81%E6%98%AF%E7%9C%9F%E7%9A%84%EF%BC%8C%E5%88%A9%E6%B6%A6%E6%98%AF%E6%9C%AA%E7%9F%A5%E7%9A%84"><span class="toc-number">4.</span> <span class="toc-text">变现证据可信度：支付验证是真的，利润是未知的</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%8D%E5%88%BB%E6%88%90%E6%9C%AC%E4%B8%8E%E6%AD%A5%E9%AA%A4%EF%BC%9A%E5%90%8E%E7%AB%AF%E8%83%BD%E5%8A%9B%E6%89%8D%E6%98%AF%E6%8A%A4%E5%9F%8E%E6%B2%B3"><span class="toc-number">5.</span> <span class="toc-text">复刻成本与步骤：后端能力才是护城河</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A3%8E%E9%99%A9%EF%BC%9A%E4%BA%94%E4%B8%AA%E6%96%B9%E5%90%91%E9%83%BD%E8%A6%81%E7%9B%AF"><span class="toc-number">6.</span> <span class="toc-text">风险：五个方向都要盯</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8A%A8%E6%89%8B%E5%BB%BA%E8%AE%AE%EF%BC%9A%E5%88%AB%E5%85%8B%E9%9A%86%E5%B7%A5%E4%BD%9C%E5%8F%B0%EF%BC%8C%E5%88%87%E5%9E%82%E7%9B%B4%E5%B7%A5%E4%BD%9C%E6%B5%81"><span class="toc-number">7.</span> <span class="toc-text">动手建议：别克隆工作台，切垂直工作流</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9D%A5%E6%BA%90%E9%93%BE%E6%8E%A5%E5%88%97%E8%A1%A8"><span class="toc-number">8.</span> <span class="toc-text">来源链接列表</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/oss-radar-2027-01-02/" title="开源项目雷达 Top 5 · 2027-01-02"><img src="/blog/img/covers/oss-radar-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="开源项目雷达 Top 5 · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/oss-radar-2027-01-02/" title="开源项目雷达 Top 5 · 2027-01-02">开源项目雷达 Top 5 · 2027-01-02</a><time datetime="2027-01-02T12:58:00.000Z" title="发表于 2027-01-02 20:58:00">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/freebies-2027-01-02-afternoon/" title="每日免费福利 Top 10 · 2027-01-02 下午版"><img src="/blog/img/covers/freebies-2027-01-02-afternoon.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日免费福利 Top 10 · 2027-01-02 下午版"/></a><div class="content"><a class="title" href="/blog/2027/01/02/freebies-2027-01-02-afternoon/" title="每日免费福利 Top 10 · 2027-01-02 下午版">每日免费福利 Top 10 · 2027-01-02 下午版</a><time datetime="2027-01-02T08:27:00.000Z" title="发表于 2027-01-02 16:27:00">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/research-2027-01-02/" title="每日深度研报 · The Anti Job Board · 2027-01-02"><img src="/blog/img/covers/research-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日深度研报 · The Anti Job Board · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/research-2027-01-02/" title="每日深度研报 · The Anti Job Board · 2027-01-02">每日深度研报 · The Anti Job Board · 2027-01-02</a><time datetime="2027-01-02T02:51:44.000Z" title="发表于 2027-01-02 10:51:44">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/freebies-2027-01-02/" title="每日免费福利 Top 10 · 2027-01-02"><img src="/blog/img/covers/freebies-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="每日免费福利 Top 10 · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/freebies-2027-01-02/" title="每日免费福利 Top 10 · 2027-01-02">每日免费福利 Top 10 · 2027-01-02</a><time datetime="2027-01-02T01:27:00.000Z" title="发表于 2027-01-02 09:27:00">2027-01-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2027/01/02/briefing-2027-01-02/" title="AI 变现情报简报 · 2027-01-02"><img src="/blog/img/covers/briefing-2027-01-02.jpg" onerror="this.onerror=null;this.src='/blog/img/404.jpg'" alt="AI 变现情报简报 · 2027-01-02"/></a><div class="content"><a class="title" href="/blog/2027/01/02/briefing-2027-01-02/" title="AI 变现情报简报 · 2027-01-02">AI 变现情报简报 · 2027-01-02</a><time datetime="2027-01-02T00:09:47.000Z" title="发表于 2027-01-02 08:09:47">2027-01-02</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2027 By Simon Yang</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/blog/js/utils.js?v=5.7.3"></script><script src="/blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>
